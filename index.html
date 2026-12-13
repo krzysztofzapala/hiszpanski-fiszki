@@ -85,11 +85,29 @@ td b{color:var(--redd)}
 .hidden{display:none!important}
 .mistakes li{margin:4px 0}
 kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 5px}
-header .wrap{position:relative}
+header .wrap{position:relative;display:flow-root}
 #theme{position:absolute;top:0;right:0;background:rgba(0,0,0,.22);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:999px;min-height:40px;padding:6px 14px;font-size:15px}
 #theme svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
-@media(max-width:560px){h1{padding-right:0;margin-top:52px}}
-@media(min-width:561px){h1{padding-right:170px}}
+@media(min-width:601px){h1{padding-right:170px}}
+@media(max-width:600px){
+ header .band{padding-block:14px 12px}
+ h1{font-size:26px;padding-right:56px;margin:4px 0 0}
+ header p{display:none}
+ #theme{font-size:0;padding:0;width:44px;height:44px;min-height:44px;top:-4px}
+ #theme svg{margin:0;width:20px;height:20px}
+ nav{flex-wrap:nowrap;gap:6px;margin-top:12px}
+ nav button{flex:1 1 0;padding:8px 4px;font-size:15px}
+ .lesbar .band{padding-block:10px}
+ .lesbar .wrap,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+ .lesbar .wrap::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+ .lesbar button,.chips button{flex:none}
+ .lesbar span,.lesbar small{display:none}
+ #t-fiszki.band,#t-quiz.band,#t-odmiana.band{padding-top:14px}
+ .chips{margin-bottom:12px}
+ .card{min-height:min(46vh,340px)}
+ .row{margin-top:16px}
+ .big{font-size:36px}
+}
 .fsbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .fsbar .small{flex:1}
 .fsbar button{min-height:40px;padding:6px 14px;font-size:15px}
