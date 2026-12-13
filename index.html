@@ -2,235 +2,301 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hiszpański: fiszki i quiz</title>
-<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach z animacją przesuwania i trybem pełnoekranowym, przełącznik trybu ciemnego, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
+<meta name="claude:search" content="Aplikacja do nauki hiszpańskiego w stylu Quizlet: zestawy słówek z kolejnych lekcji, tryby Fiszki, Ucz się, Test, Dopasuj i Wymowa z czytaniem na głos, ściąga z gramatyki i trener odmiany. Proste konta z samą nazwą użytkownika i panel z wykresami postępu, serią dni, kalendarzem nauki i odznakami. Jasny i ciemny motyw, działa na telefonie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fffaf0,#1a0f0c);--ink:light-dark(#1d1310,#f7eee6);--mute:light-dark(#6d5a52,#c3aea3);
---red:#c60b1e;--redd:light-dark(#a10818,#ff5a63);--yel:#ffc400;--panel:light-dark(#ffffff,#2a1914);--line:light-dark(#ecdccb,#4a2f26);
---ok:light-dark(#1d7a3a,#5fd38a);--bad:light-dark(#b3121f,#ff7a82);--chip:light-dark(#fff1c7,#3b2a12)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f6f7fb;--panel:#fff;--panel2:#edeff4;--ink:#2e3856;--mute:#586380;--line:#d9dde8;--pri:#4255ff;--prih:#3447e6;--pril:#edefff;--pritx:#4255ff;--yel:#ffcd1f;--ok:#18ae79;--okl:#e2f7ef;--bad:#e0533d;--badl:#fdeae6;--red:#c60b1e;--sh:0 2px 10px rgba(46,56,86,.08);--hm0:#e4e7f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a092d;--panel:#2e3856;--panel2:#1f2847;--ink:#f6f7fb;--mute:#a8b3cf;--line:#45527a;--pri:#4255ff;--prih:#5a6bff;--pril:#283373;--pritx:#a9b3ff;--ok:#3fd69d;--okl:#173f3a;--bad:#ff8a75;--badl:#4a2833;--sh:0 2px 12px rgba(0,0,0,.35);--hm0:#1f2847}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a092d;--panel:#2e3856;--panel2:#1f2847;--ink:#f6f7fb;--mute:#a8b3cf;--line:#45527a;--pri:#4255ff;--prih:#5a6bff;--pril:#283373;--pritx:#a9b3ff;--ok:#3fd69d;--okl:#173f3a;--bad:#ff8a75;--badl:#4a2833;--sh:0 2px 12px rgba(0,0,0,.35);--hm0:#1f2847}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-header{background:var(--red);color:#fff;border-bottom:10px solid var(--yel)}
-header .band{padding-block:clamp(18px,2.4vw,30px)}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
-header p{margin:0;max-width:60ch;opacity:.92}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-nav button{background:rgba(255,255,255,.14);color:#fff;border:2px solid transparent}
-nav button[aria-selected=true]{background:var(--yel);color:#1d1310}
-.lesbar{background:var(--chip);border-bottom:2px solid var(--line)}
-.lesbar .band{padding-block:14px}
-.lesbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.lesbar span{font-weight:500;margin-right:4px}
-.lesbar button{min-height:42px;border-radius:999px;padding:6px 14px}
-.lesbar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.lesbar small{display:block;width:100%;color:var(--mute);font-size:14px}
-button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-button:disabled{opacity:.5;cursor:default}
-button.pri{background:var(--red);border-color:var(--red);color:#fff}
-button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-button.bad{background:var(--panel);border-color:var(--bad);color:var(--bad)}
-input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chips button{min-height:38px;padding:6px 12px;border-radius:999px;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--chip);border-color:var(--yel)}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;min-height:min(52vh,380px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 22px 28px;cursor:pointer;position:relative;box-shadow:0 14px 0 -6px var(--yel)}
-.card .cat{position:absolute;top:14px;left:18px;font-size:14px;color:var(--mute);text-align:left}
-.card .side{position:absolute;top:14px;right:18px;font-size:14px;color:var(--mute)}
-.card .front{font-size:clamp(28px,5vw,48px);font-weight:700;line-height:1.15}
-.card .back{font-size:clamp(22px,3.6vw,32px);color:var(--redd);font-weight:500;margin-top:14px}
-.card .note{font-size:15px;color:var(--mute);margin-top:12px;max-width:46ch}
-.card .hint{font-size:14px;color:var(--mute);margin-top:18px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.row button{flex:1 1 140px}
-.side-panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
-.side-panel h3{margin:0 0 10px;font-size:18px}
-.big{font-size:44px;font-weight:800;line-height:1;color:var(--redd)}
-.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.bar i{display:block;height:100%;background:var(--red)}
-.small{font-size:14px;color:var(--mute)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opts button{text-align:left;min-height:56px}
-.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel))}
-.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
-.q{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 14px 0 -6px var(--yel)}
-.q .prompt{font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.2;margin:6px 0}
-.fb{margin-top:14px;font-weight:500;min-height:1.5em}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--pritx)}
+h1,h2,h3{line-height:1.15;margin:0}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+svg{flex:none}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(16px,3vw);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--red);color:var(--yel);display:grid;place-items:center;font-weight:900;font-size:17px;border-bottom:6px solid var(--yel)}
+.links{display:flex;gap:2px;margin-left:12px}
+.links a{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:8px;color:var(--mute);font-weight:700;text-decoration:none;font-size:15px}
+.links a:hover{background:var(--panel2)}
+.links a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--pri);border-radius:8px 8px 0 0}
+.sp{flex:1}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none;font-weight:700}
+.ib:hover{background:var(--panel2)}
+.ib.sm{width:36px;height:36px;border:0;background:transparent}
+.ib.sm:hover{background:var(--panel2)}
+.ib.on{color:var(--yel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);font-size:16px}
+.btn:hover{background:var(--panel2)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--prih)}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#2e3856}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:15px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.chipu{display:flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:700}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.av.big{width:64px;height:64px;font-size:28px}
+.bnav{display:none}
+main{min-height:70vh}
+.page{max-width:1040px;margin:0 auto;padding:28px max(16px,3vw) 56px}
+.back{display:inline-block;margin-bottom:10px;font-weight:700;text-decoration:none}
+/* home */
+.hero{background:var(--pri);color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:32px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.5vw,44px);font-weight:800;margin:4px 0 10px;max-width:16ch}
+.hero p{margin:0 0 18px;opacity:.95;max-width:52ch}
+.hero .hi{font-weight:700;opacity:.9;margin:0}
+.hb{display:flex;gap:10px;flex-wrap:wrap}
+.hero .ring text{fill:#fff}.hero .ring .rb{stroke:rgba(255,255,255,.25)}.hero .ring .rf{stroke:var(--yel)}
+.h2{font-size:22px;font-weight:800;margin:0 0 14px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.set{background:var(--panel);border-radius:16px;padding:20px;box-shadow:var(--sh);border:2px solid transparent;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;border-bottom:4px solid var(--line)}
+.set:hover{border-color:var(--pri)}
+.set h3{font-size:19px}
+.set p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pril);color:var(--pritx);align-self:flex-start}
+.mbar{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden;display:flex}
+.mbar i{display:block;height:100%}
+.mbar .a{background:var(--ok)}.mbar .b{background:var(--yel)}
+/* set page */
+.st{font-size:clamp(26px,4vw,36px);font-weight:800}
+.sub{margin:6px 0 20px}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.mode{background:var(--panel);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:var(--sh);border:2px solid transparent;cursor:pointer;min-height:58px;text-align:left}
+.mode svg{color:var(--pri);width:24px;height:24px}
+.mode:hover{border-color:var(--line)}
+.mode.on{border-color:var(--pri);background:var(--pril)}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.sel{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+select,input[type=text],input[type=search],input:not([type]){min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-size:16px;color:var(--ink)}
+input:focus,select:focus{border-color:var(--pri);outline:none}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer;font-size:15px}
+.tog.on{border-color:var(--pri);background:var(--pril);color:var(--pritx)}
+.tog svg{width:18px;height:18px}
+/* flashcards */
+#fsWrap{display:flex;flex-direction:column}
+.fsb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.row0{display:flex;gap:8px;align-items:center}
+#fX{display:none}
+.pbar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.fc{position:relative;background:var(--panel);border-radius:18px;box-shadow:var(--sh);min-height:clamp(260px,44vh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 44px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;border:3px solid transparent;--fs:1}
+.fc .t{font-size:calc(clamp(26px,4.6vw,44px)*var(--fs));font-weight:600;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.fc .r{color:var(--mute);font-size:calc(16px*var(--fs));margin-top:12px}
+.fc .meta{position:absolute;top:18px;left:20px;font-size:13px;color:var(--mute);text-align:left;right:110px}
+.fc .tools{position:absolute;top:10px;right:10px;display:flex;gap:2px}
+.fc .tip{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--mute)}
+.fc .side{font-size:12px;font-weight:800;color:var(--pritx);letter-spacing:.02em;margin-bottom:10px}
+.fc.gR{border-color:var(--ok)}.fc.gL{border-color:var(--bad)}
+.fc.end{cursor:default}
+.fcbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.fcbar b{min-width:70px;text-align:center;font-size:18px}
+.round{width:60px;height:60px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer}
+.round svg{width:28px;height:28px}
+.round.bad{color:var(--bad);border-color:var(--bad)}.round.bad:hover{background:var(--badl)}
+.round.ok{color:var(--ok);border-color:var(--ok)}.round.ok:hover{background:var(--okl)}
+.fcopt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.keys{text-align:center;margin:14px 0 0}
+#fsWrap.fs{position:fixed;inset:0;z-index:50;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) max(14px,3vw) max(14px,env(safe-area-inset-bottom))}
+#fsWrap.fs #fFs{display:none}#fsWrap.fs #fX{display:inline-flex}
+#fsWrap.fs .fc{flex:1;min-height:0;--fsb:1.35}
+#fsWrap.fs .fc .t{font-size:calc(clamp(32px,7vw,76px)*var(--fs))}
+#fsWrap.fs .keys,#fsWrap.fs .fcopt{display:none}
+/* learn / test */
+.lq{background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:clamp(18px,3vw,28px)}
+.center{text-align:center}
+.lh{margin-bottom:16px}
+.seg{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.seg i:nth-child(1){background:var(--ok)}.seg i:nth-child(2){background:var(--yel)}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:14px;color:var(--mute)}
+.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.d2{background:var(--ok)}.d1{background:var(--yel)}.d0{background:var(--panel2);border:1px solid var(--line)}
+.qlab{font-size:14px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
+.ask{font-size:clamp(24px,4vw,36px);font-weight:600;margin:10px 0 4px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;background:var(--panel);font-weight:600;min-height:60px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--pri)}
+.opt .k{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--panel2);font-size:13px;flex:none}
+.opt.right{border-color:var(--ok);background:var(--okl)}.opt.wrong{border-color:var(--bad);background:var(--badl)}
+.fb{margin-top:16px;font-weight:700;min-height:1.5em}
 .fb.good{color:var(--ok)}.fb.no{color:var(--bad)}
-.conj{display:grid;grid-template-columns:auto minmax(0,1fr) 28px;gap:8px 12px;align-items:center;margin-top:16px}
-.conj label{color:var(--mute);text-align:right}
-.conj .mark{font-weight:800}
-h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 14px}
-.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.sheet section{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
-.sheet h3{margin:0 0 10px;font-size:19px;color:var(--redd)}
-.sheet .tag{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.wrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.wrow input{flex:1 1 220px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tset{display:grid;gap:14px;margin:16px 0 20px}
+fieldset{border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+legend{font-weight:700;color:var(--mute);padding:0 6px}
+.ck{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--pri)}
+.mis{list-style:none;padding:0;margin:12px 0 0;text-align:left}
+.mis li{padding:8px 0;border-bottom:1px solid var(--line)}
+/* match */
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mtop b{font-size:28px;font-variant-numeric:tabular-nums}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{min-height:110px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);border:3px solid transparent;padding:10px;font-weight:600;text-align:center;cursor:pointer;font-size:16px;overflow-wrap:anywhere}
+.tile.sel{border-color:var(--pri);background:var(--pril)}
+.tile.bad{border-color:var(--bad);background:var(--badl)}
+.tile.gone{visibility:hidden}
+/* pronunciation */
+.wy{background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:clamp(20px,4vw,36px);text-align:center}
+.wes{font-size:clamp(32px,6vw,56px);font-weight:700;margin:14px 0 6px;overflow-wrap:anywhere}
+.wrd{font-size:18px;color:var(--mute)}
+.wrd b{color:var(--pritx)}
+.wpl{margin:12px 0 4px;font-size:20px;min-height:44px}
+.link{background:none;border:0;color:var(--pritx);font-weight:700;cursor:pointer;font-size:16px;min-height:44px}
+.wbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btn.big{min-height:56px;padding:10px 26px;font-size:18px}
+.wnav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+/* terms */
+.terms{margin-top:40px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.th h2{font-size:20px}
+.term{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--sh)}
+.term .es{display:flex;align-items:center;gap:6px;font-weight:600;border-right:2px solid var(--panel2);padding-right:12px}
+.te{display:flex;align-items:center;gap:6px}
+.stt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.s0{background:var(--panel2);color:var(--mute)}.s1{background:#fff1c2;color:#7a5a00}.s2{background:var(--okl);color:var(--ok)}
+/* panel */
+.ph{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ph h1{font-size:clamp(26px,4vw,34px);font-weight:800}
+.ph p{margin:2px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border-radius:14px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px}
+.kpi .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pril);color:var(--pritx)}
+.kpi b{font-size:30px;line-height:1.1;font-weight:800}
+.kpi span{color:var(--mute);font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--panel);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.box h3{font-size:17px;margin-bottom:4px}
+.box .cap{font-size:14px;color:var(--mute);margin:0 0 12px}
+.wide2{grid-column:1/-1}
+.ch{width:100%;min-height:190px}
+.ch svg{display:block}
+.gl{stroke:var(--line);stroke-width:1}
+.ax{fill:var(--mute);font-size:12px;font-family:inherit}
+.ar{fill:var(--pri);opacity:.16}
+.ln{fill:none;stroke:var(--pri);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.dt{fill:var(--pri);stroke:var(--panel);stroke-width:2}
+.bb{fill:var(--pri)}.bt{fill:var(--yel)}.goal{stroke:var(--ok);stroke-width:2;stroke-dasharray:5 5}
+.ring .rb{stroke:var(--panel2);fill:none}.ring .rf{stroke:var(--pri);fill:none;stroke-linecap:round}
+.ring text{fill:var(--ink);font-family:inherit}
+.dn{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.leg{display:grid;gap:6px;font-size:15px}
+.hm{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(12px,26px);gap:4px;overflow-x:auto;padding-bottom:4px}
+.hm i{width:100%;aspect-ratio:1;border-radius:4px;background:var(--hm0)}
+.hm .l1{background:color-mix(in srgb,var(--pri) 30%,var(--hm0))}.hm .l2{background:color-mix(in srgb,var(--pri) 55%,var(--hm0))}.hm .l3{background:color-mix(in srgb,var(--pri) 80%,var(--hm0))}.hm .l4{background:var(--pri)}
+.hm .td{outline:2px solid var(--yel);outline-offset:-2px}
+.hml{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute);margin-top:8px;justify-content:flex-end}
+.hml i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.srow{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.srow .mbar{height:12px}
+.qb{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:20px}
+.qb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute);gap:4px}
+.qb i{display:block;width:100%;max-width:38px;border-radius:6px 6px 0 0;background:var(--pri)}
+.qb i.p{background:var(--ok)}
+.hard{list-style:none;padding:0;margin:0}
+.hard li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:10px}
+.bdg{text-align:center;padding:14px 8px;border-radius:14px;background:var(--panel2);opacity:.5}
+.bdg.on{opacity:1;background:var(--pril)}
+.bdg .bi{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:var(--line);display:grid;place-items:center;color:var(--mute)}
+.bdg.on .bi{background:var(--yel);color:#2e3856}
+.bdg b{display:block;font-size:14px}.bdg span{font-size:12px;color:var(--mute)}
+.setg{display:grid;gap:12px}
+.setg label{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.empty{text-align:center;padding:40px 20px}
+/* sheet */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.sheet section{background:var(--panel);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.sheet h3{font-size:18px;margin-bottom:10px;color:var(--pritx)}
+.tag{font-size:13px;color:var(--mute);font-weight:500;margin-left:6px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:500}
-td b{color:var(--redd)}
-.tip{background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
-.hidden{display:none!important}
-.mistakes li{margin:4px 0}
-kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 5px}
-header .wrap{position:relative;display:flow-root}
-#theme{position:absolute;top:0;right:0;background:rgba(0,0,0,.22);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:999px;min-height:40px;padding:6px 14px;font-size:15px}
-#theme svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
-@media(min-width:601px){h1{padding-right:170px}}
-@media(max-width:600px){
- header .band{padding-block:14px 12px}
- h1{font-size:26px;padding-right:56px;margin:4px 0 0}
- header p{display:none}
- #theme{font-size:0;padding:0;width:44px;height:44px;min-height:44px;top:-4px}
- #theme svg{margin:0;width:20px;height:20px}
- nav{flex-wrap:nowrap;gap:6px;margin-top:12px}
- nav button{flex:1 1 0;padding:8px 4px;font-size:15px}
- .lesbar .band{padding-block:10px}
- .lesbar .wrap,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
- .lesbar .wrap::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
- .lesbar button,.chips button{flex:none}
- .lesbar span,.lesbar small{display:none}
- #t-fiszki.band,#t-quiz.band,#t-odmiana.band{padding-top:14px}
- .chips{margin-bottom:12px}
- .card{min-height:min(46vh,340px)}
- .row{margin-top:16px}
- .big{font-size:36px}
+th{color:var(--mute);font-weight:600}
+td b{color:var(--pritx)}
+.tip2{background:var(--pril);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.conj{display:grid;grid-template-columns:auto minmax(0,1fr) 28px;gap:8px 12px;align-items:center;margin-top:16px}
+.conj label{color:var(--mute);text-align:right;font-weight:600}
+.cgrid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+/* modal & toast */
+.modal{position:fixed;inset:0;background:rgba(10,9,45,.6);display:grid;place-items:center;z-index:80;padding:16px}
+.dlg{background:var(--panel);border-radius:20px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h2{font-size:26px;margin-bottom:6px}
+.dlg input{width:100%;margin:14px 0 6px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:0 0 10px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:90;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.hide{display:none!important}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .links,.brand .bx{display:none}
+ .top .in{min-height:56px}
+ .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);text-decoration:none;font-weight:700}
+ .bnav a.on{color:var(--pritx)}
+ body{padding-bottom:70px}
+ .toast{bottom:88px}
+ .page{padding-top:18px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .ring{display:none}
+ .modes{gap:6px;margin-bottom:12px}
+ .mode{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;font-size:12px;text-align:center;min-height:58px}
+ .mode svg{width:21px;height:21px}
+ .back,.sub{display:none}
+ .st{font-size:24px;margin-bottom:12px}
+ .filt{flex-wrap:nowrap;margin-bottom:12px}.filt .sel{flex:1}.filt select{flex:1;width:100%}
+ .tog .tx{display:none}
+ .fsb{margin-bottom:8px;flex-wrap:nowrap}.fsb .small{font-size:13px}
+ .pbar{margin-bottom:10px}
+ .fc{min-height:min(36vh,320px);padding:48px 16px 40px}
+ #fInfo{max-width:9em;line-height:1.25}
+ .fcbar{margin-top:12px}
+ .term{grid-template-columns:minmax(0,1fr) auto}
+ .term .es{border:0;padding:0}
+ .term .pl{grid-column:1;grid-row:2;color:var(--mute);padding-left:42px;margin-top:-8px}
+ .term .te{grid-column:2;grid-row:1/3}
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .tile{min-height:88px;font-size:15px}
+ .fc{min-height:min(50vh,400px)}
+ .round{width:56px;height:56px}
+ .keys{display:none}
+ .chipu span{display:none}.chipu{padding:4px}
 }
-.fsbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.fsbar .small{flex:1}
-.fsbar button{min-height:40px;padding:6px 14px;font-size:15px}
-#fsClose{display:none}
-#fsWrap.fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
-#fsWrap.fs #fsOpen{display:none}#fsWrap.fs #fsClose{display:inline-block}
-#fsWrap.fs .card{flex:1;min-height:0;box-shadow:0 18px 0 -6px var(--yel)}
-#fsWrap.fs .card .front{font-size:clamp(36px,8vw,84px)}
-#fsWrap.fs .card .back{font-size:clamp(26px,5vw,54px)}
-#fsWrap.fs .row button{min-height:60px;font-size:18px}
-@media(hover:none) and (pointer:coarse){button .small{display:none}}
-@media(prefers-reduced-motion:no-preference){.card,.opts button{transition:border-color .15s,background .15s}
-#fsWrap.fs{animation:fsIn .35s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes fsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:no-preference){
+ #fsWrap.fs{animation:fsIn .3s cubic-bezier(.2,.9,.3,1.15)}
+ @keyframes fsIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+ .tile.bad{animation:shake .3s}
+ @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+ .toast{animation:tin .25s}@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+ .opt,.tile,.mode,.set{transition:border-color .15s,background .15s}
+}
 </style>
 </head>
 <body>
-<header><div class="band"><div class="wrap">
-<button id="theme" aria-label="Zmień motyw"></button>
-<h1>¡Vamos! Hiszpański od zera</h1>
-<p>Słówka, zwroty i gramatyka z zajęć razem z pracami domowymi. Wybierz lekcję albo ucz się wszystkiego naraz: fiszki, quiz, odmiana i ściąga.</p>
-<nav role="tablist">
-<button role="tab" data-tab="fiszki" aria-selected="true">Fiszki</button>
-<button role="tab" data-tab="quiz" aria-selected="false">Quiz</button>
-<button role="tab" data-tab="odmiana" aria-selected="false">Odmiana</button>
-<button role="tab" data-tab="sciaga" aria-selected="false">Ściąga</button>
-</nav>
-</div></div></header>
+<header class="top"><div class="in">
+<a class="brand" href="#zestawy"><span class="logo">¡V</span><span>Vamos<span class="mute bx"> · hiszpański</span></span></a>
+<nav class="links" id="links"></nav>
+<div class="sp"></div>
+<button class="ib" id="theme" aria-label="Zmień motyw"></button>
+<div id="tUser"></div>
+</div></header>
+<main id="app"><div class="page"><p class="mute">Ładowanie…</p></div></main>
+<nav class="bnav" id="bnav"></nav>
 
-<div class="lesbar"><div class="band"><div class="wrap">
-<span>Zakres:</span><div id="les" style="display:contents"></div>
-<small id="lesInfo"></small>
-</div></div></div>
-
-<main>
-<!-- FISZKI -->
-<div class="band" id="t-fiszki"><div class="wrap">
-<div class="chips" id="cats"></div>
-<div class="grid">
-<div id="fsWrap">
-<div class="fsbar"><span class="small" id="fsInfo"></span><button id="fsOpen">Pełny ekran <span class="small">(F)</span></button><button id="fsClose">Zamknij <span class="small">(Esc)</span></button></div>
-<div class="stage" style="display:flex;flex:1;flex-direction:column;min-height:0">
-<div class="card" id="card" tabindex="0" role="button" aria-label="Fiszka – kliknij, aby odwrócić">
-<span class="cat" id="cCat"></span><span class="side" id="cSide"></span>
-<div class="front" id="cFront"></div>
-<div class="back hidden" id="cBack"></div>
-<div class="note hidden" id="cNote"></div>
-<div class="hint" id="cHint">Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź</div>
-</div>
-</div>
-<div class="row">
-<button class="bad" id="bNo">Jeszcze nie umiem <span class="small">(←)</span></button>
-<button class="ok" id="bYes">Umiem <span class="small">(→)</span></button>
-</div>
-</div>
-<aside class="side-panel">
-<h3>Twój postęp</h3>
-<div class="big" id="pBig">0%</div>
-<div class="bar"><i id="pBar" style="width:0"></i></div>
-<div class="small" id="pTxt"></div>
-<div class="row" style="margin-top:16px">
-<button id="bDir">Kierunek: hiszpański → polski</button>
-<button id="bShuf">Przetasuj</button>
-<button id="bReset">Wyzeruj postęp</button>
-</div>
-<div class="tip">Karty oznaczone „jeszcze nie umiem” wracają po kilku innych. Karty „umiem” znikają z bieżącej rundy. Postęp zapisuje się w tej przeglądarce.</div>
-</aside>
-</div>
-</div></div>
-
-<!-- QUIZ -->
-<div class="band hidden" id="t-quiz"><div class="wrap">
-<div class="grid">
-<div>
-<div class="q" id="qBox"></div>
-<div class="row"><button class="pri" id="qNext">Dalej</button></div>
-</div>
-<aside class="side-panel">
-<h3>Ustawienia quizu</h3>
-<label class="small" for="qCat">Dział</label>
-<select id="qCat"></select>
-<label class="small" for="qLen" style="display:block;margin-top:10px">Liczba pytań</label>
-<select id="qLen"><option>10</option><option selected>20</option><option>40</option></select>
-<div class="row"><button id="qStart">Nowy quiz</button></div>
-<h3 style="margin-top:20px">Wynik</h3>
-<div class="big" id="qScore">0 / 0</div>
-<div class="small" id="qProg"></div>
-<div class="tip">Pytania są mieszane: wybór tłumaczenia, wpisywanie po hiszpańsku i odmiana. Quiz bierze tylko materiał z wybranego zakresu. Przy wpisywaniu akcenty nie są wymagane, ale dostaniesz przypomnienie, gdzie powinny być.</div>
-</aside>
-</div>
-</div></div>
-
-<!-- ODMIANA -->
-<div class="band hidden" id="t-odmiana"><div class="wrap">
-<div class="grid">
-<div class="q">
-<div class="tip hidden" id="vNote" style="margin:0 0 14px"></div>
-<label class="small" for="vSel">Czasownik</label>
-<select id="vSel"></select>
-<div class="conj" id="vGrid"></div>
-<div class="row"><button class="pri" id="vCheck">Sprawdź</button><button id="vShow">Pokaż odpowiedzi</button><button id="vClear">Wyczyść</button></div>
-<div class="fb" id="vFb"></div>
-</div>
-<aside class="side-panel">
-<h3>Jak to działa</h3>
-<p style="margin-top:0">Czasowniki regularne odmieniasz, odcinając końcówkę <b>-ar / -er / -ir</b> i doklejając nową:</p>
-<div class="scroll"><table>
-<tr><th></th><th>-ar</th><th>-er</th><th>-ir</th></tr>
-<tr><td>yo</td><td>-o</td><td>-o</td><td>-o</td></tr>
-<tr><td>tú</td><td>-as</td><td>-es</td><td>-es</td></tr>
-<tr><td>él/ella/usted</td><td>-a</td><td>-e</td><td>-e</td></tr>
-<tr><td>nosotros</td><td>-amos</td><td>-emos</td><td>-imos</td></tr>
-<tr><td>vosotros</td><td>-áis</td><td>-éis</td><td>-ís</td></tr>
-<tr><td>ellos/ustedes</td><td>-an</td><td>-en</td><td>-en</td></tr>
-</table></div>
-<div class="tip"><b>ja → -o, ty → -s.</b> <i>Ser</i>, <i>tener</i> i <i>llamarse</i> są nieregularne, więc je trzeba wykuć.</div>
-</aside>
-</div>
-</div></div>
-
-<!-- SCIAGA -->
-<div class="band hidden" id="t-sciaga"><div class="wrap">
-<h2>Ściąga z gramatyki</h2>
+<template id="sheetT">
 <div class="sheet">
 <section data-l="1"><h3>Wymowa<span class="tag">lekcja 1</span></h3><div class="scroll"><table>
 <tr><td><b>h</b></td><td>nieme</td><td>hola → „ola”</td></tr>
@@ -241,9 +307,8 @@ header .wrap{position:relative;display:flow-root}
 <tr><td><b>ñ</b></td><td>jak „ń”</td><td>baño, niño</td></tr>
 <tr><td><b>ch</b></td><td>jak „cz”</td><td>chocolate, nachos</td></tr>
 <tr><td><b>que, qui</b></td><td>„ke, ki”</td><td>parque, te quiero</td></tr>
-<tr><td><b>c</b>+e/i, <b>z</b></td><td>jak angielskie „th”</td><td>oficina, Varsovia (v = b)</td></tr>
+<tr><td><b>c</b>+e/i, <b>z</b></td><td>w Hiszpanii jak angielskie „th”, w Ameryce Łacińskiej jak „s”</td><td>oficina, Varsovia (v = b)</td></tr>
 </table></div></section>
-
 <section data-l="1"><h3>Powitania i samopoczucie<span class="tag">lekcja 1</span></h3><div class="scroll"><table>
 <tr><td><b>¿Qué tal?</b></td><td>Co słychać?</td></tr>
 <tr><td><b>¿Cómo estás?</b></td><td>Jak się masz?</td></tr>
@@ -252,8 +317,7 @@ header .wrap{position:relative;display:flow-root}
 <tr><td><b>¿Y tú?</b></td><td>A ty?</td></tr>
 <tr><td><b>Adiós / Hasta luego</b></td><td>Do widzenia / Na razie</td></tr>
 </table></div>
-<div class="tip">Przykładowy dialog: <i>¡Hola! ¿Qué tal? → Muy bien, gracias. ¿Y tú? → Bien. ¡Adiós! → ¡Hasta luego!</i></div></section>
-
+<div class="tip2">Przykładowy dialog: <i>¡Hola! ¿Qué tal? → Muy bien, gracias. ¿Y tú? → Bien. ¡Adiós! → ¡Hasta luego!</i></div></section>
 <section data-l="2 3"><h3>Zaimki osobowe<span class="tag">lekcja 2–3</span></h3><div class="scroll"><table>
 <tr><td><b>yo</b></td><td>ja</td><td><b>nosotros / nosotras</b></td><td>my</td></tr>
 <tr><td><b>tú</b></td><td>ty</td><td><b>vosotros / vosotras</b></td><td>wy</td></tr>
@@ -261,16 +325,14 @@ header .wrap{position:relative;display:flow-root}
 <tr><td><b>ella</b></td><td>ona</td><td><b>ellas</b></td><td>one</td></tr>
 <tr><td><b>usted</b></td><td>pan/pani</td><td><b>ustedes</b></td><td>państwo</td></tr>
 </table></div>
-<div class="tip"><i>-os</i> = sami mężczyźni albo grupa mieszana, <i>-as</i> = same kobiety. <i>Usted</i> odmienia się jak „on/ona”, tak jak po polsku „pan <b>jest</b>”. Zaimek zwykle się pomija: <i>Soy de Polonia</i>.</div></section>
-
+<div class="tip2"><i>-os</i> = sami mężczyźni albo grupa mieszana, <i>-as</i> = same kobiety. <i>Usted</i> odmienia się jak „on/ona”, tak jak po polsku „pan <b>jest</b>”. Zaimek zwykle się pomija: <i>Soy de Polonia</i>.</div></section>
 <section data-l="2"><h3>Ja i on/ona<span class="tag">lekcja 2</span></h3><div class="scroll"><table>
-<tr><th></th><th>yo (ja)</th><th>él / ella (on / ona)</th></tr>
+<tr><th></th><th>yo (ja)</th><th>él / ella</th></tr>
 <tr><td>być (ser)</td><td><b>soy</b></td><td><b>es</b></td></tr>
 <tr><td>mieszkać (vivir)</td><td><b>vivo</b></td><td><b>vive</b></td></tr>
 <tr><td>mieć (tener)</td><td><b>tengo</b></td><td><b>tiene</b></td></tr>
 </table></div>
-<div class="tip"><i>Soy de Polonia. Ella es de Polonia. Vivo en Varsovia. Él vive en Varsovia. Tengo 22 años. Ella tiene 8 años.</i></div></section>
-
+<div class="tip2"><i>Soy de Polonia. Ella es de Polonia. Vivo en Varsovia. Él vive en Varsovia. Tengo 22 años. Ella tiene 8 años.</i></div></section>
 <section data-l="2 3"><h3>Pytania o osobę<span class="tag">lekcja 2–3</span></h3><div class="scroll"><table>
 <tr><th>do „ty”</th><th>do „on/ona/pan”</th></tr>
 <tr><td>¿Cómo te llamas?</td><td>¿Cómo se llama?</td></tr>
@@ -279,13 +341,11 @@ header .wrap{position:relative;display:flow-root}
 <tr><td>¿De dónde eres?</td><td>¿De dónde es?</td></tr>
 <tr><td>¿A qué te dedicas?</td><td>¿A qué se dedica?</td></tr>
 </table></div>
-<div class="tip">Do „ty” czasownik kończy się na <b>-s</b>. Nigdy <s>¿De dónde es tú?</s>, tylko <b>¿De dónde eres?</b></div></section>
-
+<div class="tip2">Do „ty” czasownik kończy się na <b>-s</b>. Nigdy <s>¿De dónde es tú?</s>, tylko <b>¿De dónde eres?</b></div></section>
 <section data-l="2 3"><h3>Liczby i daty<span class="tag">lekcja 2–3</span></h3>
-<p class="small" style="margin:0 0 8px">0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez · 14 catorce · 21 veintiuno (veintiún años) · 22 veintidós · 100 cien · 800 ochocientos</p>
+<p class="small mute" style="margin:0 0 8px">0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez · 14 catorce · 21 veintiuno (veintiún años) · 22 veintidós · 100 cien · 800 ochocientos</p>
 <p style="margin:0">Data: <b>6 de agosto</b>, <b>25 de enero</b>, <b>uno de diciembre</b>.<br>Od–do: <b>desde el 9 hasta el 14 de enero</b>.</p>
-<div class="tip">¿Cuándo es tu cumpleaños? → Mi cumpleaños es el 6 de agosto.</div></section>
-
+<div class="tip2">¿Cuándo es tu cumpleaños? → Mi cumpleaños es el 6 de agosto.</div></section>
 <section data-l="3"><h3>SER (być) i TENER (mieć)<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
 <tr><th></th><th>ser</th><th>tener</th></tr>
 <tr><td>yo</td><td><b>soy</b></td><td><b>tengo</b></td></tr>
@@ -295,32 +355,24 @@ header .wrap{position:relative;display:flow-root}
 <tr><td>vosotros</td><td><b>sois</b></td><td><b>tenéis</b></td></tr>
 <tr><td>ellos/ustedes</td><td><b>son</b></td><td><b>tienen</b></td></tr>
 </table></div>
-<div class="tip">Rymowanka: <b>soy – eres – es, somos – sois – son</b>. Wiek podajesz przez <i>tener</i>: <i>Tengo 22 años</i>. Zmęczenie przez <i>estar</i>: <i>Estoy cansado</i>.</div></section>
-
+<div class="tip2">Rymowanka: <b>soy – eres – es, somos – sois – son</b>. Wiek podajesz przez <i>tener</i>: <i>Tengo 22 años</i>. Zmęczenie przez <i>estar</i>: <i>Estoy cansado</i>.</div></section>
 <section data-l="3"><h3>LLAMARSE (nazywać się)<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
-<tr><td>yo</td><td><b>me llamo</b></td></tr>
-<tr><td>tú</td><td><b>te llamas</b></td></tr>
-<tr><td>él/ella/usted</td><td><b>se llama</b></td></tr>
-<tr><td>nosotros</td><td><b>nos llamamos</b></td></tr>
-<tr><td>vosotros</td><td><b>os llamáis</b></td></tr>
-<tr><td>ellos/ustedes</td><td><b>se llaman</b></td></tr>
+<tr><td>yo</td><td><b>me llamo</b></td></tr><tr><td>tú</td><td><b>te llamas</b></td></tr><tr><td>él/ella/usted</td><td><b>se llama</b></td></tr>
+<tr><td>nosotros</td><td><b>nos llamamos</b></td></tr><tr><td>vosotros</td><td><b>os llamáis</b></td></tr><tr><td>ellos/ustedes</td><td><b>se llaman</b></td></tr>
 </table></div>
-<div class="tip">Skojarzenie: <i>llamas</i> to „lamy”. <i>¿Cómo te llamas?</i> = „Jak cię lama woła?”</div></section>
-
+<div class="tip2">Skojarzenie: <i>llamas</i> to „lamy”. <i>¿Cómo te llamas?</i> = „Jak cię lama woła?”</div></section>
 <section data-l="3"><h3>Rodzajniki<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
 <tr><th></th><th>męski l.p.</th><th>męski l.m.</th><th>żeński l.p.</th><th>żeński l.m.</th></tr>
 <tr><td>określony („ten”)</td><td><b>el</b></td><td><b>los</b></td><td><b>la</b></td><td><b>las</b></td></tr>
 <tr><td>nieokreślony („jakiś”)</td><td><b>un</b></td><td><b>unos</b></td><td><b>una</b></td><td><b>unas</b></td></tr>
 </table></div>
-<div class="tip"><b>el/la</b>: coś znanego lub konkretnego (<i>el perro</i> = ten pies). <b>un/una</b>: coś nowego, jedno z wielu (<i>un perro</i> = jakiś pies).</div></section>
-
+<div class="tip2"><b>el/la</b>: coś znanego lub konkretnego (<i>el perro</i> = ten pies). <b>un/una</b>: coś nowego, jedno z wielu (<i>un perro</i> = jakiś pies).</div></section>
 <section data-l="3"><h3>Rodzaj żeński i liczba mnoga<span class="tag">lekcja 3</span></h3>
 <p style="margin:0 0 6px"><b>Rodzaj żeński:</b> -o → -a, a po spółgłosce dodajesz -a.</p>
-<p class="small" style="margin:0 0 10px">el gato → la gata · el chico → la chica · el cocinero → la cocinera · el profesor → la profesora · español → española</p>
+<p class="small mute" style="margin:0 0 10px">el gato → la gata · el chico → la chica · el cocinero → la cocinera · el profesor → la profesora · español → española</p>
 <p style="margin:0 0 6px"><b>Liczba mnoga:</b> po samogłosce dodajesz <b>-s</b>, po spółgłosce <b>-es</b>.</p>
-<p class="small" style="margin:0">el libro → los libros · la casa → las casas · la flor → las flores · la mujer → las mujeres</p>
-<div class="tip">Narodowości: polaco/polaca, español/española, inglés/inglesa, francés/francesa, portugués/portuguesa. Zawód podajesz bez „un”: <i>Soy médico</i>.</div></section>
-
+<p class="small mute" style="margin:0">el libro → los libros · la casa → las casas · la flor → las flores · la mujer → las mujeres</p>
+<div class="tip2">Narodowości: polaco/polaca, español/española, inglés/inglesa, francés/francesa, portugués/portuguesa. Zawód podajesz bez „un”: <i>Soy médico</i>.</div></section>
 <section data-l="3"><h3>Czasowniki regularne<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
 <tr><th></th><th>trabajar</th><th>comer</th><th>vivir</th></tr>
 <tr><td>yo</td><td>trabaj<b>o</b></td><td>com<b>o</b></td><td>viv<b>o</b></td></tr>
@@ -331,12 +383,11 @@ header .wrap{position:relative;display:flow-root}
 <tr><td>ellos/ustedes</td><td>trabaj<b>an</b></td><td>com<b>en</b></td><td>viv<b>en</b></td></tr>
 </table></div></section>
 </div>
-</div></div>
-</main>
+</template>
 
 <script>
 {
-/* [hiszpański, polski, lekcja, notatka?] — lekcja: 1 = 24.11, 2 = 01.12, 3 = 08.12 (każda razem z pracą domową) */
+/* ---------- dane: [hiszpański, polski, lekcja, notatka?]  lekcja 1 = 24.11, 2 = 01.12, 3 = 08.12 (z pracą domową) ---------- */
 const D = {
 "Powitania i zwroty":[
 ["hola","cześć",1],["adiós","do widzenia",1],["hasta luego","na razie, do zobaczenia",1],["gracias","dziękuję",1],["muchas gracias","bardzo dziękuję",1],
@@ -397,161 +448,419 @@ const D = {
 ["Ella se llama Shakira. Es colombiana. Es cantante.","Ona nazywa się Shakira. Jest Kolumbijką. Jest piosenkarką.",3],
 ["Soy médico. Trabajo en un hospital.","Jestem lekarzem. Pracuję w szpitalu.",3]]
 };
-const LES=[["all","Wszystko"],["1","Lekcja 1 · 24.11"],["2","Lekcja 2 · 01.12"],["3","Lekcja 3 · 08.12"]];
-const LINFO={all:"Cały materiał ze wszystkich lekcji i prac domowych naraz.",
-"1":"24.11: wymowa, pierwsze słówka, powitania i pożegnania. Praca domowa: tłumaczenie zwrotów i krótki dialog.",
-"2":"01.12: przedstawianie się, liczby, zawody, „ja jestem / on jest”. Praca domowa: zaimki, tłumaczenie zdań, pytania o osobę.",
-"3":"08.12: daty, czas wolny, rodzajniki, rodzaj żeński, liczba mnoga, narodowości, zawody. Praca domowa: zdania, tekst o Manolo, odmiana ser, tener, llamarse, trabajar, comer, vivir."};
-const P = ["yo","tú","él / ella / usted","nosotros","vosotros","ellos / ustedes"];
-const V = {
+const SETS=[
+{k:"1",t:"Lekcja 1",d:"24.11",h:"lekcja-1",x:"Wymowa, pierwsze słówka, powitania i pożegnania. Praca domowa: zwroty i dialog."},
+{k:"2",t:"Lekcja 2",d:"01.12",h:"lekcja-2",x:"Przedstawianie się, liczby, zawody, „ja jestem / on jest”. Praca domowa: zaimki, zdania, pytania."},
+{k:"3",t:"Lekcja 3",d:"08.12",h:"lekcja-3",x:"Daty, czas wolny, rodzajniki, liczba mnoga, narodowości. Praca domowa: zdania, tekst o Manolo, odmiana."},
+{k:"all",t:"Wszystko",d:"lekcje 1–3",h:"wszystko",x:"Cały materiał ze wszystkich lekcji i prac domowych naraz."}];
+const P=["yo","tú","él / ella / usted","nosotros","vosotros","ellos / ustedes"];
+const V={
 "ser – być":["soy","eres","es","somos","sois","son"],
 "tener – mieć":["tengo","tienes","tiene","tenemos","tenéis","tienen"],
 "vivir – mieszkać":["vivo","vives","vive","vivimos","vivís","viven"],
 "llamarse – nazywać się":["me llamo","te llamas","se llama","nos llamamos","os llamáis","se llaman"],
 "trabajar – pracować":["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],
-"comer – jeść":["como","comes","come","comemos","coméis","comen"]
-};
-/* które czasowniki i osoby były na danej lekcji */
+"comer – jeść":["como","comes","come","comemos","coméis","comen"]};
 const VL={"1":[],"2":[["ser – być",[0,2]],["tener – mieć",[0,2]],["vivir – mieszkać",[0,2]]]};
 VL["3"]=VL.all=Object.keys(V).map(v=>[v,[0,1,2,3,4,5]]);
-const ALL = []; Object.entries(D).forEach(([c,a])=>a.forEach(x=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],l:String(x[2]),n:x[3]||""})));
-const $ = s=>document.querySelector(s);
-const TOUCH=matchMedia("(hover: none) and (pointer: coarse)").matches;
-const esc = s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ACC=["test","db","kz"],AVC={test:"#7b61ff",db:"#18ae79",kz:"#ff6b4a"};
+const ST=["Nowe","Uczę się","Opanowane"];
+const ALL=[];Object.entries(D).forEach(([c,a])=>a.forEach(x=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],l:String(x[2]),n:x[3]||""})));
+const BYID=new Map(ALL.map(x=>[x.id,x]));
 
-let les=store.get("es_les","all"); if(!LINFO[les])les="all";
-const inLes=x=>les==="all"||x.l===les;
-const lesName=()=>LES.find(x=>x[0]===les)[1];
-const catsFor=()=>["Wszystkie",...Object.keys(D).filter(c=>ALL.some(x=>x.c===c&&inLes(x)))];
-
-/* tabs */
-const tabs=[...document.querySelectorAll("nav button")];
-function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));["fiszki","quiz","odmiana","sciaga"].forEach(x=>$("#t-"+x).classList.toggle("hidden",x!==t));store.set("es_tab",t)}
-tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-
-/* lesson picker */
-function renderLes(){
- $("#les").innerHTML=LES.map(([k,n])=>`<button aria-pressed="${k===les}" data-k="${k}">${n}</button>`).join("");
- document.querySelectorAll("#les button").forEach(b=>b.onclick=()=>{les=b.dataset.k;store.set("es_les",les);applyLes()});
- $("#lesInfo").textContent=LINFO[les];
-}
-function applyLes(){
- renderLes();
- if(!catsFor().includes(cat))cat="Wszystkie";
- renderCats();build();
- $("#qCat").innerHTML=catsFor().map(c=>`<option>${esc(c)}</option>`).join("");mkQuiz();
- const vs=VL[les];$("#vSel").innerHTML=(vs.length?vs:VL.all).map(([v])=>`<option>${esc(v)}</option>`).join("");
- $("#vNote").textContent=vs.length?(les==="2"?"Na lekcji 2 były tylko formy „ja” i „on/ona” (soy/es, vivo/vive, tengo/tiene). Pełna odmiana jest na lekcji 3, ale możesz ją ćwiczyć już teraz.":""):"Na lekcji 1 nie było odmiany czasowników. Poniżej masz wszystkie czasowniki z kolejnych lekcji.";
- $("#vNote").classList.toggle("hidden",!$("#vNote").textContent);drawV();
- document.querySelectorAll(".sheet section").forEach(s=>s.classList.toggle("hidden",les!=="all"&&!s.dataset.l.split(" ").includes(les)));
-}
-
-/* flashcards */
-let known=store.get("es_known",{}), cat=store.get("es_cat","Wszystkie"), dir=store.get("es_dir","es"), deck=[], cur=null, flipped=false;
-function pool(){return ALL.filter(x=>inLes(x)&&(cat==="Wszystkie"||x.c===cat))}
-function renderCats(){$("#cats").innerHTML=catsFor().map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
- document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;store.set("es_cat",cat);renderCats();build()})}
-function build(){deck=shuffle(pool().filter(x=>!known[x.id]));next()}
-function next(){cur=deck.shift()||null;flipped=false;draw()}
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,cardEl=$("#card");let busy=false;
-function anim(kf,ms){if(RM||!cardEl.animate)return Promise.resolve();return cardEl.animate(kf,{duration:ms,easing:"ease-in-out"}).finished.catch(()=>{})}
-async function advance(d){busy=true;await anim([{transform:"none",opacity:1},{transform:`translateX(${d*90}px)`,opacity:0}],190);next();await anim([{transform:`translateX(${-d*50}px)`,opacity:0},{transform:"none",opacity:1}],220);busy=false}
-function draw(){
- const p=pool(),k=p.filter(x=>known[x.id]).length,pct=p.length?Math.round(k/p.length*100):0;
- $("#pBig").textContent=pct+"%";$("#pBar").style.width=pct+"%";
- $("#pTxt").textContent=`${lesName()}, dział „${cat}”: umiesz ${k} z ${p.length} kart. W tej rundzie zostało: ${cur?deck.length+1:0}.`;
- $("#fsInfo").textContent=`${lesName()} · zostało ${cur?deck.length+1:0} · umiesz ${k}/${p.length}`;
- $("#bDir").textContent=dir==="es"?"Kierunek: hiszpański → polski":"Kierunek: polski → hiszpański";
- const on=!!cur;$("#bNo").disabled=!on;$("#bYes").disabled=!on;
- if(!cur){$("#cCat").textContent="";$("#cSide").textContent="";$("#cFront").textContent="¡Muy bien!";$("#cBack").textContent=k===p.length?"Umiesz wszystko z tego zakresu. Wyzeruj postęp albo wybierz inną lekcję.":"Runda skończona.";$("#cBack").classList.remove("hidden");$("#cNote").classList.add("hidden");$("#cHint").textContent="";return}
- $("#cCat").textContent=`Lekcja ${cur.l} · ${cur.c}`;$("#cSide").textContent=dir==="es"?"ES":"PL";
- $("#cFront").textContent=dir==="es"?cur.es:cur.pl;$("#cBack").textContent=dir==="es"?cur.pl:cur.es;
- $("#cNote").textContent=cur.n;$("#cBack").classList.toggle("hidden",!flipped);$("#cNote").classList.toggle("hidden",!flipped||!cur.n);
- $("#cHint").innerHTML=flipped?"Oceń się poniżej":TOUCH?"Dotknij karty, żeby zobaczyć odpowiedź":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
-}
-function flip(){if(!cur||busy)return;flipped=!flipped;draw()}
-function answer(ok){if(!cur||busy)return;if(!flipped){flip();return}
- if(ok){known[cur.id]=1;store.set("es_known",known)}else{deck.splice(Math.min(3,deck.length),0,cur)}advance(ok?1:-1)}
-/* full screen */
-const fsW=$("#fsWrap"),isFs=()=>fsW.classList.contains("fs");
-function fs(on){if(on===isFs())return;fsW.classList.toggle("fs",on);document.body.style.overflow=on?"hidden":"";
- try{if(on&&fsW.requestFullscreen&&!document.fullscreenElement)fsW.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
- cardEl.focus({preventScroll:true})}
-$("#fsOpen").onclick=()=>fs(true);$("#fsClose").onclick=()=>fs(false);
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&isFs())fs(false)});
-/* theme */
-const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
-const sv={moon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>'};
-const effDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
-function drawTheme(){$("#theme").innerHTML=effDark()?sv.sun+"Tryb jasny":sv.moon+"Tryb ciemny"}
-const savedTheme=store.get("es_theme",null);if(savedTheme)root.dataset.theme=savedTheme;
-$("#theme").onclick=()=>{const t=effDark()?"light":"dark";root.dataset.theme=t;store.set("es_theme",t);drawTheme()};
-mq.addEventListener?.("change",drawTheme);drawTheme();
-$("#card").onclick=flip;
-$("#bYes").onclick=()=>answer(true);$("#bNo").onclick=()=>answer(false);
-$("#bDir").onclick=()=>{dir=dir==="es"?"pl":"es";store.set("es_dir",dir);flipped=false;draw()};
-$("#bShuf").onclick=build;
-$("#bReset").onclick=()=>{pool().forEach(x=>delete known[x.id]);store.set("es_known",known);build()};
-document.addEventListener("keydown",e=>{if($("#t-fiszki").classList.contains("hidden")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
- if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")answer(true);else if(e.key==="ArrowLeft")answer(false);
- else if(e.key==="f"||e.key==="F")fs(!isFs());else if(e.key==="Escape")fs(false)});
-
-/* quiz */
+/* ---------- narzędzia ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dk(new Date());
+const lbl=k=>k.slice(8)+"."+k.slice(5,7);
 const norm=s=>s.toLowerCase().replace(/[¿?¡!.,…;:()]/g," ").replace(/\s+/g," ").trim();
 const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
-function check(input,answer){
- const alts=answer.split(/\s\/\s|\s–\s/).map(norm).concat([norm(answer)]);const n=norm(input);
- if(alts.includes(n))return 2; if(alts.map(strip).includes(strip(n)))return 1; return 0}
-let Q=[],qi=0,score=0,answered=false,miss=[];
-function mkQuiz(){
- const c=$("#qCat").value||"Wszystkie",n=+$("#qLen").value,src=ALL.filter(x=>inLes(x)&&(c==="Wszystkie"||x.c===c)),vp=VL[les];
- Q=[];if(!src.length){drawQ();return}
- for(let i=0;i<n;i++){const r=Math.random(),x=src[Math.floor(Math.random()*src.length)];
-  if(c==="Wszystkie"&&vp.length&&r<.2){const [v,ps]=vp[Math.floor(Math.random()*vp.length)];Q.push({t:"conj",v,p:ps[Math.floor(Math.random()*ps.length)]});continue}
-  Q.push({t:r<.55?"mc":"type",x})}
- qi=0;score=0;miss=[];drawQ()}
-function drawQ(){
- answered=false;$("#qScore").textContent=`${score} / ${qi}`;$("#qProg").textContent=Q.length?`${lesName()} · pytanie ${Math.min(qi+1,Q.length)} z ${Q.length}`:"";
- $("#qNext").textContent="Dalej";
- if(qi>=Q.length){const pct=Q.length?Math.round(score/Q.length*100):0;
-  $("#qBox").innerHTML=`<div class="small">Koniec quizu · ${esc(lesName())}</div><div class="prompt">${pct>=80?"¡Excelente!":pct>=50?"¡Muy bien!":"Así así, ćwicz dalej"}: ${score} / ${Q.length}</div>`+
-  (miss.length?`<p>Do powtórki:</p><ul class="mistakes">${miss.map(m=>`<li><b>${esc(m[0])}</b> → ${esc(m[1])}</li>`).join("")}</ul>`:"<p>Bez błędów!</p>");
-  $("#qNext").textContent="Jeszcze raz";return}
- const q=Q[qi];
- if(q.t==="mc"){const toPl=Math.random()<.6,ask=toPl?q.x.es:q.x.pl,ans=toPl?q.x.pl:q.x.es;
-  const pick=ALL.filter(y=>y.id!==q.x.id&&(toPl?y.pl:y.es)!==ans),same=shuffle(pick.filter(y=>y.c===q.x.c&&inLes(y))),rest=shuffle(pick.filter(y=>y.c!==q.x.c));
-  const others=[...new Set([...same,...rest].map(y=>toPl?y.pl:y.es))].slice(0,3);
-  const opts=shuffle([ans,...others]);q.ans=ans;q.ask=ask;
-  $("#qBox").innerHTML=`<div class="small">Wybierz tłumaczenie · lekcja ${q.x.l} · ${esc(q.x.c)}</div><div class="prompt">${esc(ask)}</div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="qFb"></div>`;
-  document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=opts[+b.dataset.i]===ans;
-   document.querySelectorAll(".opts button").forEach(z=>{if(opts[+z.dataset.i]===ans)z.classList.add("right")});if(!ok){b.classList.add("wrong");miss.push([ask,ans])}else score++;
-   $("#qFb").textContent=ok?"Dobrze!":"Poprawna odpowiedź jest zaznaczona na zielono.";$("#qFb").className="fb "+(ok?"good":"no");$("#qScore").textContent=`${score} / ${qi+1}`})}
- else{let ask,ans,label;
-  if(q.t==="conj"){ask=`${P[q.p]} + ${q.v.split(" – ")[0]}`;ans=V[q.v][q.p];label="Odmień czasownik"}
-  else{ask=q.x.pl;ans=q.x.es;label=`Napisz po hiszpańsku · lekcja ${q.x.l} · ${q.x.c}`}
-  q.ans=ans;q.ask=ask;
-  $("#qBox").innerHTML=`<div class="small">${esc(label)}</div><div class="prompt">${esc(ask)}</div><form id="qF"><input id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wpisz odpowiedź…"><div class="row"><button class="pri" type="submit">Sprawdź</button></div></form><div class="fb" id="qFb"></div>`;
-  if(!$("#t-quiz").classList.contains("hidden"))$("#qIn").focus();
-  $("#qF").onsubmit=e=>{e.preventDefault();if(answered){qi++;drawQ();return}answered=true;const r=check($("#qIn").value,ans);
-   if(r)score++;else miss.push([ask,ans]);
-   $("#qFb").textContent=r===2?"Dobrze!":r===1?`Dobrze! Pamiętaj o akcentach: ${ans}`:`Poprawnie: ${ans}`;$("#qFb").className="fb "+(r?"good":"no");
-   $("#qScore").textContent=`${score} / ${qi+1}`}}
-}
-$("#qNext").onclick=()=>{if(qi>=Q.length){mkQuiz();return}if(!answered&&Q[qi]){miss.push([Q[qi].ask,Q[qi].ans])}qi++;drawQ()};
-$("#qStart").onclick=mkQuiz;
-$("#qCat").onchange=mkQuiz;
+function check(input,answer){const alts=answer.split(/\s\/\s|\s–\s/).map(norm).concat([norm(answer)]);const n=norm(input);if(!n)return 0;if(alts.includes(n))return 2;if(alts.map(strip).includes(strip(n)))return 1;return 0}
+const TOUCH=matchMedia("(hover: none) and (pointer: coarse)").matches;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dni=n=>n===1?"dzień":"dni";
+const fmt=s=>s.toFixed(1).replace(".",",")+" s";
+const inSet=(x,k)=>k==="all"||x.l===k;
+let toastT;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600)}
 
-/* conjugation */
-function drawV(){$("#vGrid").innerHTML=P.map((p,i)=>`<label for="v${i}">${p}</label><input id="v${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="mark" id="m${i}"></span>`).join("");$("#vFb").textContent=""}
-$("#vSel").onchange=drawV;
-$("#vCheck").onclick=()=>{const f=V[$("#vSel").value];let g=0;f.forEach((a,i)=>{const r=check($("#v"+i).value,a),m=$("#m"+i);m.textContent=r?"✓":"✗";m.style.color=r?"var(--ok)":"var(--bad)";if(r)g++});
- $("#vFb").textContent=g===6?"¡Perfecto! Wszystko dobrze.":`${g} / 6 poprawnie. Kliknij „Pokaż odpowiedzi”, żeby zobaczyć resztę.`;$("#vFb").className="fb "+(g===6?"good":"no")};
-$("#vShow").onclick=()=>{V[$("#vSel").value].forEach((a,i)=>{$("#v"+i).value=a;$("#m"+i).textContent=""})};
-$("#vClear").onclick=drawV;
+/* ---------- ikony ---------- */
+const sv=(d,f)=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="${f?"currentColor":"none"}" stroke="${f?"none":"currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const STARP='<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>';
+const I={cards:sv('<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'),learn:sv('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
+test:sv('<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 13l2.5 2.5L16 10"/>'),match:sv('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 7h5v4M11 17H6v-4"/>'),
+sound:sv('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),star:sv(STARP),starF:sv(STARP,1),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),check:sv('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+undo:sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),shuffle:sv('<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'),expand:sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+sun:sv('<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>'),moon:sv('<path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/>'),
+grid:sv('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+book:sv('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>'),list:sv('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),chart:sv('<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'),
+flame:sv('<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 8-1-1-2-2-2-4-2 2-3 5-3 8 0 4 3 7 7 7z"/>'),trophy:sv('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'),
+clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),target:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),play:sv('<path d="M7 4l13 8-13 8z"/>',1),
+user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),medal:sv('<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>')};
 
-applyLes();showTab(store.get("es_tab","fiszki"));
+/* ---------- konto i postęp ---------- */
+let me=store.get("hf_me",null);if(!ACC.includes(me))me=null;
+const ukey=()=>"hf_u_"+(me||"_gosc");
+function blank(){return{cards:{},stars:{},days:{},quizzes:[],match:{},badges:{},pron:0,goal:20,rate:1,auto:false,hint:true,dir:"es",fsize:1,shuf:false,last:null}}
+function load(){return Object.assign(blank(),store.get(ukey(),{}))}
+let U=load();
+if(!me&&!Object.keys(U.cards).length){const old=store.get("es_known",null);if(old){for(const id in old)if(BYID.has(id))U.cards[id]={s:2,r:1,w:0,t:Date.now()};store.set(ukey(),U)}}
+let svT;function save(){clearTimeout(svT);svT=setTimeout(()=>store.set(ukey(),U),200)}
+function flush(){clearTimeout(svT);store.set(ukey(),U)}
+addEventListener("pagehide",flush);
+const C=id=>U.cards[id]||(U.cards[id]={s:0,r:0,w:0,t:0});
+const sOf=id=>U.cards[id]?.s||0;
+function day(){const k=today();return U.days[k]||(U.days[k]={a:0,c:0,sec:0,k:0})}
+const knownN=()=>ALL.filter(x=>sOf(x.id)===2).length;
+function tot(){let a=0,c=0,sec=0;for(const d of Object.values(U.days)){a+=d.a;c+=d.c;sec+=d.sec}return{a,c,sec}}
+function streak(){let n=0;const d=new Date();if(!(U.days[dk(d)]?.a>0))d.setDate(d.getDate()-1);while(U.days[dk(d)]?.a>0){n++;d.setDate(d.getDate()-1)}return n}
+function rec(id,ok,s){const c=C(id);ok?c.r++:c.w++;c.t=Date.now();if(s!=null)c.s=s;const d=day();d.a++;if(ok)d.c++;d.k=knownN();lastAct=Date.now();
+ if(d.a===U.goal)toast("Brawo! Dzienny cel osiągnięty");save();checkBadges()}
+let lastAct=Date.now();
+addEventListener("pointerdown",()=>lastAct=Date.now());addEventListener("keydown",()=>lastAct=Date.now());
+setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastAct<60000){day().sec+=15;save()}},15000);
+const setDone=k=>ALL.filter(x=>inSet(x,k)).every(x=>sOf(x.id)===2);
+const BD=[
+["first","Pierwsze kroki","Pierwsza odpowiedź",()=>tot().a>=1],
+["k25","Rozgrzewka","25 opanowanych słówek",()=>knownN()>=25],
+["k100","Setka","100 opanowanych słówek",()=>knownN()>=100],
+["l1","Lekcja 1","Cała lekcja 1 opanowana",()=>setDone("1")],
+["l2","Lekcja 2","Cała lekcja 2 opanowana",()=>setDone("2")],
+["l3","Lekcja 3","Cała lekcja 3 opanowana",()=>setDone("3")],
+["s3","Seria 3 dni","Nauka 3 dni z rzędu",()=>streak()>=3],
+["s7","Seria 7 dni","Nauka 7 dni z rzędu",()=>streak()>=7],
+["t100","Bezbłędnie","Test na 100% (min. 5 pytań)",()=>U.quizzes.some(q=>q.s===q.n&&q.n>=5)],
+["m30","Błyskawica","Dopasuj w mniej niż 30 s",()=>Object.values(U.match).some(t=>t<30)],
+["p50","Dobre ucho","50 odsłuchanych słówek",()=>U.pron>=50],
+["goal","Cel dnia","Osiągnij dzienny cel",()=>Object.values(U.days).some(d=>d.a>=U.goal)]];
+function checkBadges(){for(const b of BD){if(!U.badges[b[0]]&&b[3]()){U.badges[b[0]]=today();save();toast("Nowa odznaka: "+b[1])}}}
+
+/* ---------- wymowa ---------- */
+const TTS="speechSynthesis" in window;let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang==="es-ES")||vs.find(v=>/^es/i.test(v.lang))||null}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,slow,onend){if(!TTS){toast("Ta przeglądarka nie umie czytać na głos");onend&&setTimeout(onend,1500);return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\s[\/–]\s/g,", ").replace(/…/g,""));u.lang="es-ES";if(voice)u.voice=voice;u.rate=(slow?.6:1)*U.rate;
+ if(onend){let done=false;const f=()=>{if(!done){done=true;onend()}};u.onend=f;u.onerror=f}
+ speechSynthesis.speak(u);U.pron=(U.pron||0)+1;lastAct=Date.now();save();checkBadges()}
+/* przybliżony zapis wymowy po polsku */
+function rd(s){let t=s.toLowerCase();
+ const R=[[/ñ/g,"§N"],[/ch/g,"§C"],[/ll/g,"§J"],[/qu([eéií])/g,"§K$1"],[/g([eéií])/g,"§H$1"],[/gü([eéií])/g,"g§L$1"],[/gu([eéií])/g,"g$1"],[/gu([aáoó])/g,"g§L$1"],[/j/g,"§H"],
+ [/c([eéií])/g,"s$1"],[/z/g,"s"],[/c/g,"k"],[/x/g,"ks"],[/h/g,""],[/v/g,"b"],[/(^|[^a-zà-ÿ§])y(?=$|[^a-zà-ÿ])/g,"$1i"],[/y/g,"§J"],
+ [/([aáeéoóuú])i(?![aáeéoóuú])/g,"$1§J"],[/i(?=[aáeéoóuú])/g,"§J"],[/u(?=[aáeéiíoó])/g,"§L"],[/ü/g,"§L"],[/ss/g,"s"]];
+ for(const[a,b]of R)t=t.replace(a,b);
+ t=strip(t);return t.replace(/§N/g,"ń").replace(/§C/g,"cz").replace(/§J/g,"j").replace(/§K/g,"k").replace(/§H/g,"ch").replace(/§L/g,"ł").replace(/[¿¡]/g,"")}
+
+/* ---------- motyw ---------- */
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const effDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
+function drawTheme(){$("#theme").innerHTML=effDark()?I.sun:I.moon;$("#theme").title=effDark()?"Tryb jasny":"Tryb ciemny"}
+const savedTheme=store.get("es_theme",null);if(savedTheme)root.dataset.theme=savedTheme;
+$("#theme").onclick=()=>{const t=effDark()?"light":"dark";root.dataset.theme=t;store.set("es_theme",t);drawTheme();if(location.hash==="#panel")drawCharts()};
+mq.addEventListener?.("change",drawTheme);drawTheme();
+
+/* ---------- górny pasek ---------- */
+const NAV=[["zestawy","Zestawy","grid"],["sciaga","Ściąga","book"],["odmiana","Odmiana","list"],["panel","Mój panel","chart"]];
+$("#links").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${n[1]}</a>`).join("");
+$("#bnav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${I[n[2]]}<span>${n[0]==="panel"?"Panel":n[1]}</span></a>`).join("");
+function renderTop(){$("#tUser").innerHTML=me?`<a class="chipu" href="#panel" title="Mój panel"><span class="av" style="background:${AVC[me]}">${esc(me[0].toUpperCase())}</span><span>${esc(me)}</span></a>`:`<button class="btn pri sm" id="loginB">Zaloguj się</button>`;
+ if(!me)$("#loginB").onclick=login}
+function modal(html){closeModal();const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m);return m}
+function closeModal(){$(".modal")?.remove()}
+function login(){const m=modal(`<h2>Zaloguj się</h2><p class="mute" style="margin:0">Wpisz nazwę użytkownika. Hasło nie jest potrzebne.</p>
+<form id="lgF"><label class="hide" for="lgN">Nazwa użytkownika</label><input id="lgN" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Nazwa użytkownika"><p class="err" id="lgE"></p>
+<button class="btn pri wide" type="submit">Zaloguj</button></form><p class="mute small" style="margin:14px 0 0">Postęp zapisuje się w tej przeglądarce, osobno dla każdego konta.</p>`);
+ $("#lgN").focus();
+ $("#lgF").onsubmit=e=>{e.preventDefault();const n=$("#lgN").value.trim().toLowerCase();if(!ACC.includes(n)){$("#lgE").textContent="Nie ma takiego użytkownika.";return}
+  flush();me=n;store.set("hf_me",me);U=load();closeModal();renderTop();toast("Cześć, "+me+"!");if(location.hash==="#panel")route();else location.hash="#panel"}}
+function logout(){flush();me=null;store.set("hf_me",null);U=load();renderTop();toast("Wylogowano");location.hash="#zestawy"}
+
+/* ---------- router ---------- */
+const app=$("#app");
+const cur={set:"all",mode:store.get("hf_mode","fiszki"),cat:"Wszystkie",star:false};
+let F=null,L=null,T=null,M=null,W=null;
+function stopAll(){if(M?.iv)clearInterval(M.iv);if(W){W.auto=false;clearTimeout(W.to)}if(TTS)speechSynthesis.cancel();if(F)fs(false);clearTimeout(L?.to)}
+function route(){const h=location.hash.slice(1)||"zestawy";const st=SETS.find(s=>s.h===h);stopAll();
+ $$("#links a,#bnav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(st?"zestawy":h)));
+ if(st){if(cur.set!==st.k){cur.set=st.k;cur.cat="Wszystkie"}setView()}else if(h==="panel")panel();else if(h==="sciaga")sheet();else if(h==="odmiana")conjView();else home();
+ window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- pierścień ---------- */
+function ring(v,max,label,size=128){const r=size/2-10,c=2*Math.PI*r,p=Math.min(1,max?v/max:0);
+ return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label)}: ${v} z ${max}"><circle class="rb" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="12"/><circle class="rf" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="12" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="47%" text-anchor="middle" font-size="${size/4.6}" font-weight="800">${v}/${max}</text><text x="50%" y="66%" text-anchor="middle" font-size="12">${esc(label)}</text></svg>`}
+
+/* ---------- strona główna ---------- */
+function setCard(s){const all=ALL.filter(x=>inSet(x,s.k)),n2=all.filter(x=>sOf(x.id)===2).length,n1=all.filter(x=>sOf(x.id)===1).length;
+ return `<a class="set" href="#${s.h}"><span class="pill">${all.length} pojęć</span><h3>${s.t} <span class="mute">· ${s.d}</span></h3><p>${esc(s.x)}</p>
+ <div class="mbar" title="Opanowane ${n2}, uczę się ${n1}"><i class="a" style="width:${n2/all.length*100}%"></i><i class="b" style="width:${n1/all.length*100}%"></i></div><span class="small mute">Opanowane ${n2} z ${all.length}</span></a>`}
+function home(){const d=U.days[today()]||{a:0},str=streak(),ls=U.last&&SETS.find(s=>s.k===U.last.set);
+ app.innerHTML=`<div class="page"><section class="hero"><div><p class="hi">${me?"Cześć, "+esc(me)+"!":"¡Hola!"}</p><h1>Ucz się hiszpańskiego krok po kroku</h1>
+ <p>${me?`Dziś masz ${d.a} z ${U.goal} odpowiedzi. Seria: ${str} ${dni(str)} z rzędu.`:"Zaloguj się, żeby zapisywać postęp na swoim koncie i oglądać statystyki."}</p>
+ <div class="hb">${ls?`<a class="btn yel" href="#${ls.h}">Kontynuuj: ${ls.t}</a>`:`<a class="btn yel" href="#lekcja-1">Zacznij od lekcji 1</a>`}${me?`<a class="btn ghost" href="#panel">Mój panel</a>`:`<button class="btn ghost" id="hLogin">Zaloguj się</button>`}</div></div>${ring(d.a,U.goal,"cel dnia",150)}</section>
+ <h2 class="h2">Zestawy</h2><div class="sets">${SETS.map(setCard).join("")}</div></div>`;
+ $("#hLogin")&&($("#hLogin").onclick=login)}
+
+/* ---------- zestaw ---------- */
+const MODES=[["fiszki","Fiszki","cards"],["ucz","Ucz się","learn"],["test","Test","test"],["dopasuj","Dopasuj","match"],["wymowa","Wymowa","sound"]];
+const pool=()=>ALL.filter(x=>inSet(x,cur.set)&&(cur.cat==="Wszystkie"||x.c===cur.cat)&&(!cur.star||U.stars[x.id]));
+function setView(){const st=SETS.find(s=>s.k===cur.set),all=ALL.filter(x=>inSet(x,cur.set));U.last={set:cur.set};save();
+ const cats=["Wszystkie",...Object.keys(D).filter(c=>all.some(x=>x.c===c))];if(!cats.includes(cur.cat))cur.cat="Wszystkie";
+ app.innerHTML=`<div class="page"><a class="back" href="#zestawy">← Zestawy</a>
+ <h1 class="st">${st.t} <span class="mute">· ${st.d}</span></h1><p class="mute sub">${all.length} pojęć · ${esc(st.x)}</p>
+ <div class="modes" role="tablist">${MODES.map(m=>`<button class="mode${m[0]===cur.mode?" on":""}" data-m="${m[0]}" role="tab" aria-selected="${m[0]===cur.mode}">${I[m[2]]}<span>${m[1]}</span></button>`).join("")}</div>
+ <div class="filt"><label class="sel" for="fCat">Dział <select id="fCat">${cats.map(c=>`<option${c===cur.cat?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+ <button class="tog${cur.star?" on":""}" id="fStar" aria-label="Tylko oznaczone gwiazdką">${I.star}<span class="tx">Tylko oznaczone</span></button></div>
+ <div id="mode"></div>
+ <section class="terms"><div class="th"><h2>Pojęcia w zestawie <span class="mute" id="tN"></span></h2><input id="tQ" type="search" placeholder="Szukaj słówka…" aria-label="Szukaj słówka"></div><div id="tList"></div></section></div>`;
+ $$(".mode").forEach(b=>b.onclick=()=>{cur.mode=b.dataset.m;store.set("hf_mode",cur.mode);$$(".mode").forEach(z=>{z.classList.toggle("on",z===b);z.setAttribute("aria-selected",z===b)});renderMode()});
+ $("#fCat").onchange=e=>{cur.cat=e.target.value;renderMode();terms()};
+ $("#fStar").onclick=()=>{if(!cur.star&&!ALL.some(x=>inSet(x,cur.set)&&U.stars[x.id])){toast("Najpierw oznacz słówka gwiazdką na liście poniżej");return}cur.star=!cur.star;$("#fStar").classList.toggle("on",cur.star);renderMode();terms()};
+ $("#tQ").oninput=terms;
+ $("#tList").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=BYID.get(b.dataset.id);if(!x)return;
+  if(b.dataset.a==="say")say(x.es);else{toggleStar(x.id);terms()}};
+ renderMode();terms()}
+function toggleStar(id){if(U.stars[id])delete U.stars[id];else U.stars[id]=1;save()}
+function renderMode(){stopAll();const el=$("#mode");if(!el)return;({fiszki:mFiszki,ucz:mUcz,test:mTest,dopasuj:mMatch,wymowa:mWym})[cur.mode](el)}
+function terms(){const q=strip(norm($("#tQ")?.value||""));const list=pool().filter(x=>!q||strip(norm(x.es+" "+x.pl)).includes(q));
+ $("#tN").textContent="("+list.length+")";
+ $("#tList").innerHTML=list.map(x=>{const s=sOf(x.id),st=!!U.stars[x.id];return `<div class="term"><div class="es"><button class="ib sm" data-a="say" data-id="${esc(x.id)}" aria-label="Odsłuchaj ${esc(x.es)}">${I.sound}</button><span>${esc(x.es)}</span></div><div class="pl">${esc(x.pl)}</div><div class="te"><span class="stt s${s}">${ST[s]}</span><button class="ib sm${st?" on":""}" data-a="star" data-id="${esc(x.id)}" aria-label="${st?"Usuń gwiazdkę":"Oznacz gwiazdką"}" aria-pressed="${st}">${st?I.starF:I.star}</button></div></div>`}).join("")||`<p class="mute">Brak słówek.</p>`}
+const empty=el=>{el.innerHTML=`<div class="lq empty"><h2>Brak słówek</h2><p class="mute">Zmień dział albo wyłącz filtr „Tylko oznaczone”.</p></div>`};
+
+/* ---------- tryb: fiszki ---------- */
+function mFiszki(el){const p=pool();if(!p.length)return empty(el);F={deck:U.shuf?shuffle(p):p.slice(),i:0,fl:false,res:{},busy:false};
+ el.innerHTML=`<div id="fsWrap"><div class="fsb"><span class="mute small" id="fInfo"></span><div class="row0"><button class="ib" id="fMinus" aria-label="Mniejszy tekst">A−</button><button class="ib" id="fPlus" aria-label="Większy tekst">A+</button><button class="btn sm" id="fFs" aria-label="Powiększ na cały ekran">${I.expand}<span class="tx2">Powiększ</span></button><button class="btn sm" id="fX">${I.x}Zamknij</button></div></div>
+ <div class="pbar"><i id="fBar"></i></div><div class="fc" id="fc" tabindex="0" role="button" aria-label="Fiszka – dotknij, aby odwrócić"></div>
+ <div class="fcbar"><button class="round bad" id="fNo" aria-label="Jeszcze nie umiem">${I.x}</button><button class="ib" id="fPrev" aria-label="Cofnij">${I.undo}</button><b id="fCnt"></b><button class="ib" id="fSpk" aria-label="Odsłuchaj">${I.sound}</button><button class="round ok" id="fYes" aria-label="Umiem">${I.check}</button></div>
+ <div class="fcopt"><button class="tog${U.shuf?" on":""}" id="fShuf">${I.shuffle}Tasuj</button><button class="tog" id="fDir"></button><button class="tog${U.auto?" on":""}" id="fAuto">${I.sound}Auto-wymowa</button><button class="tog${U.hint?" on":""}" id="fHint">Podpowiedź wymowy</button></div>
+ <p class="mute small keys">Skróty: spacja – odwróć · → umiem · ← jeszcze nie · S – odsłuchaj · F – pełny ekran</p></div>`;
+ const fc=$("#fc");
+ $("#fNo").onclick=()=>fAnswer(false);$("#fYes").onclick=()=>fAnswer(true);$("#fPrev").onclick=fPrev;$("#fSpk").onclick=()=>{const x=F.deck[F.i];x&&say(x.es)};
+ $("#fFs").onclick=()=>fs(true);$("#fX").onclick=()=>fs(false);
+ $("#fMinus").onclick=()=>{U.fsize=Math.max(.7,+(U.fsize-.15).toFixed(2));save();fDraw()};$("#fPlus").onclick=()=>{U.fsize=Math.min(1.9,+(U.fsize+.15).toFixed(2));save();fDraw()};
+ $("#fShuf").onclick=e=>{U.shuf=!U.shuf;save();renderMode()};
+ $("#fDir").onclick=()=>{U.dir=U.dir==="es"?"pl":"es";save();F.fl=false;fDraw()};
+ $("#fAuto").onclick=e=>{U.auto=!U.auto;save();e.currentTarget.classList.toggle("on",U.auto)};
+ $("#fHint").onclick=e=>{U.hint=!U.hint;save();e.currentTarget.classList.toggle("on",U.hint);fDraw()};
+ let sx=0,dx=0,drag=false;
+ fc.onpointerdown=e=>{if(F.busy||F.i>=F.deck.length||e.target.closest("button"))return;sx=e.clientX;dx=0;drag=true;try{fc.setPointerCapture(e.pointerId)}catch(_){}};
+ fc.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;if(Math.abs(dx)>6){fc.style.transform=`translateX(${dx}px)`;fc.classList.toggle("gL",dx<-70);fc.classList.toggle("gR",dx>70)}};
+ const up=()=>{if(!drag)return;drag=false;fc.classList.remove("gL","gR");if(Math.abs(dx)>90)fAnswer(dx>0);else{fc.style.transform="";if(Math.abs(dx)<6)fFlip()}};
+ fc.onpointerup=up;fc.onpointercancel=()=>{drag=false;fc.style.transform="";fc.classList.remove("gL","gR")};
+ fc.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fFlip()}};
+ fc.onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=F.deck[F.i];if(!x)return;if(b.dataset.a==="say")say(x.es);if(b.dataset.a==="star"){toggleStar(x.id);fDraw();terms()}if(b.dataset.a==="again"){F.deck=shuffle(F.deck.filter(y=>!F.res[y.id]));F.i=0;F.res={};fDraw()}if(b.dataset.a==="restart"){F.i=0;F.res={};fDraw()}};
+ fDraw()}
+function cardAnim(kf,ms){const fc=$("#fc");if(RM||!fc?.animate)return Promise.resolve();return fc.animate(kf,{duration:ms,easing:"ease-out"}).finished.catch(()=>{})}
+function fDraw(){const fc=$("#fc");if(!fc)return;const n=F.deck.length,x=F.deck[F.i];fc.style.setProperty("--fs",U.fsize);fc.style.transform="";
+ $("#fBar").style.width=(F.i/n*100)+"%";$("#fCnt").textContent=Math.min(F.i+1,n)+" / "+n;
+ const ok=Object.values(F.res).filter(Boolean).length,no=Object.values(F.res).filter(v=>!v).length;
+ $("#fInfo").textContent=`Umiesz ${ok} · ćwiczysz ${no}`;$("#fDir").textContent=U.dir==="es"?"Najpierw: hiszpański":"Najpierw: polski";
+ $("#fNo").disabled=$("#fYes").disabled=$("#fSpk").disabled=!x;$("#fPrev").disabled=F.i===0;
+ if(!x){fc.classList.add("end");fc.innerHTML=`<h2>¡Muy bien! Koniec zestawu</h2><p class="mute">Umiesz <b>${ok}</b>, ćwiczysz <b>${no}</b>.</p><div class="acts" style="justify-content:center">${no?`<button class="btn pri" data-a="again">Powtórz ${no} nieumiane</button>`:""}<button class="btn" data-a="restart">Od nowa</button></div>`;return}
+ fc.classList.remove("end");const showEs=(U.dir==="es")!==F.fl,txt=showEs?x.es:x.pl,st=!!U.stars[x.id];
+ fc.innerHTML=`<span class="meta">Lekcja ${x.l} · ${esc(x.c)}</span><div class="tools"><button class="ib sm" data-a="say" aria-label="Odsłuchaj">${I.sound}</button><button class="ib sm${st?" on":""}" data-a="star" aria-label="Oznacz gwiazdką">${st?I.starF:I.star}</button></div>
+ <div class="side">${showEs?"HISZPAŃSKI":"POLSKI"}</div><div class="t">${esc(txt)}</div>${showEs&&U.hint?`<div class="r">czytaj: ${esc(rd(x.es))}</div>`:""}${F.fl&&x.n?`<div class="r">${esc(x.n)}</div>`:""}
+ <div class="tip">${F.fl?"Oceń się przyciskami poniżej":TOUCH?"Dotknij, żeby odwrócić · przesuń w prawo = umiem, w lewo = jeszcze nie":"Kliknij, żeby odwrócić"}</div>`;
+ if(U.auto&&showEs)say(x.es)}
+function fFlip(){if(!F||F.busy||F.i>=F.deck.length)return;F.fl=!F.fl;fDraw()}
+async function fAnswer(ok){if(!F||F.busy)return;const x=F.deck[F.i];if(!x)return;F.busy=true;F.res[x.id]=ok;rec(x.id,ok,ok?2:Math.max(1,Math.min(sOf(x.id),1)));
+ const fc=$("#fc"),d=ok?1:-1;await cardAnim([{transform:fc.style.transform||"none",opacity:1},{transform:`translateX(${d*Math.min(innerWidth*.7,500)}px)`,opacity:0}],200);
+ F.i++;F.fl=false;fDraw();await cardAnim([{transform:`translateX(${-d*50}px)`,opacity:0},{transform:"none",opacity:1}],200);F.busy=false;terms()}
+function fPrev(){if(!F||F.busy||F.i===0)return;F.i--;delete F.res[F.deck[F.i].id];F.fl=false;fDraw()}
+function fs(on){const w=$("#fsWrap");if(!w||on===w.classList.contains("fs"))return;w.classList.toggle("fs",on);document.body.style.overflow=on?"hidden":"";
+ try{if(on&&w.requestFullscreen&&!document.fullscreenElement)w.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ $("#fc")?.focus({preventScroll:true})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&$("#fsWrap.fs"))fs(false)});
+
+/* ---------- tryb: ucz się ---------- */
+function mcOpts(x,field,from){const ans=x[field];const seen=new Set([ans]);const out=[];
+ for(const y of [...shuffle(from.filter(y=>y.c===x.c)),...shuffle(from),...shuffle(ALL)]){if(out.length===3)break;if(!seen.has(y[field])){seen.add(y[field]);out.push(y[field])}}return shuffle([ans,...out])}
+function lHead(){const p=pool(),n=[0,0,0];p.forEach(x=>n[sOf(x.id)]++);const t=p.length||1;
+ return `<div class="lh"><div class="seg"><i style="width:${n[2]/t*100}%"></i><i style="width:${n[1]/t*100}%"></i></div><div class="lg"><span><i class="d d2"></i>Opanowane ${n[2]}</span><span><i class="d d1"></i>Uczę się ${n[1]}</span><span><i class="d d0"></i>Nowe ${n[0]}</span></div></div>`}
+function mUcz(el){L={el};lStart()}
+function lStart(){const p=pool();if(!p.length)return empty(L.el);const todo=p.filter(x=>sOf(x.id)<2);
+ if(!todo.length){L.el.innerHTML=lHead()+`<div class="lq center"><h2>¡Perfecto! Wszystko opanowane</h2><p class="mute">Znasz wszystkie ${p.length} słówek z tego wyboru.</p><button class="btn pri" id="lReset">Ucz się od nowa</button></div>`;
+  $("#lReset").onclick=()=>{p.forEach(x=>C(x.id).s=0);save();lStart();terms()};return}
+ L.round=[...shuffle(todo.filter(x=>sOf(x.id)===1)),...shuffle(todo.filter(x=>sOf(x.id)===0))].slice(0,7);L.i=0;L.re={};L.res=[];lQ()}
+function lQ(){if(L.i>=L.round.length)return lEnd();const x=L.round[L.i],s=sOf(x.id);L.x=x;L.done=false;
+ if(s===0){const opts=mcOpts(x,"pl",pool());L.mc=opts;
+  L.el.innerHTML=lHead()+`<div class="lq"><div class="qlab">Wybierz tłumaczenie <button class="ib sm" id="lSay" aria-label="Odsłuchaj">${I.sound}</button></div><div class="ask">${esc(x.es)}</div>${U.hint?`<div class="mute">czytaj: ${esc(rd(x.es))}</div>`:""}
+  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div><div class="fb" id="lFb"></div><div class="acts" id="lActs"></div></div>`;
+  $("#lSay").onclick=()=>say(x.es);if(U.auto)say(x.es);
+  $$(".opt").forEach(b=>b.onclick=()=>lPick(+b.dataset.i))}
+ else{L.mc=null;L.el.innerHTML=lHead()+`<div class="lq"><div class="qlab">Napisz po hiszpańsku</div><div class="ask">${esc(x.pl)}</div>
+  <form id="lF"><div class="wrow"><input id="lIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Twoja odpowiedź…" aria-label="Twoja odpowiedź"><button class="btn pri" type="submit">Sprawdź</button></div></form>
+  <div class="fb" id="lFb"></div><div class="acts" id="lActs"><button class="btn" id="lDk">Nie wiem</button></div></div>`;
+  if(!TOUCH)$("#lIn").focus();
+  $("#lF").onsubmit=e=>{e.preventDefault();if(L.done){lNext();return}lWrite($("#lIn").value)};$("#lDk").onclick=()=>lWrite("")}}
+function lPick(i){if(L.done)return;L.done=true;const x=L.x,ans=x.pl,ok=L.mc[i]===ans;
+ $$(".opt").forEach((b,j)=>{if(L.mc[j]===ans)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+ rec(x.id,ok,ok?1:0);L.res.push([x,ok]);
+ if(ok){$("#lFb").textContent=rnd(["Super!","Dobrze!","¡Muy bien!","Świetnie!"]);$("#lFb").className="fb good";L.to=setTimeout(lNext,850)}
+ else{$("#lFb").textContent="Nie tym razem. Poprawna odpowiedź jest na zielono.";$("#lFb").className="fb no";if(!L.re[x.id]){L.re[x.id]=1;L.round.push(x)}$("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>`;$("#lNx").onclick=lNext;$("#lNx").focus()}}
+function lWrite(v){if(L.done)return;L.done=true;const x=L.x,r=check(v,x.es);$("#lIn").disabled=true;
+ rec(x.id,!!r,r?2:1);L.res.push([x,!!r]);if(U.auto)say(x.es);
+ if(r){$("#lFb").innerHTML=r===2?"Świetnie! Opanowane.":`Dobrze! Pamiętaj o akcentach: <b>${esc(x.es)}</b>`;$("#lFb").className="fb good";$("#lActs").innerHTML="";L.to=setTimeout(lNext,r===2?900:2000)}
+ else{$("#lFb").innerHTML=`Poprawnie: <b>${esc(x.es)}</b>${v.trim()?`<br><span class="mute">Twoja odpowiedź: ${esc(v)}</span>`:""}`;$("#lFb").className="fb no";if(!L.re[x.id]){L.re[x.id]=1;L.round.push(x)}
+  $("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>${v.trim()?`<button class="btn" id="lOv">Moja odpowiedź była dobra</button>`:""}`;$("#lNx").onclick=lNext;
+  $("#lOv")&&($("#lOv").onclick=()=>{const c=C(x.id);c.s=2;c.w=Math.max(0,c.w-1);c.r++;const d=day();d.c++;d.k=knownN();L.res[L.res.length-1][1]=true;save();lNext()})}}
+function lNext(){clearTimeout(L.to);L.i++;lQ();terms()}
+function lEnd(){const ok=L.res.filter(r=>r[1]).length;
+ L.el.innerHTML=lHead()+`<div class="lq center"><h2>Runda skończona</h2><p class="mute">Dobrze: ${ok} z ${L.res.length} odpowiedzi.</p><ul class="mis">${[...new Map(L.round.map(x=>[x.id,x])).values()].map(x=>`<li><span class="stt s${sOf(x.id)}">${ST[sOf(x.id)]}</span> <b>${esc(x.es)}</b> – ${esc(x.pl)}</li>`).join("")}</ul><div class="acts" style="justify-content:center"><button class="btn pri" id="lCont">Następna runda</button></div></div>`;
+ $("#lCont").onclick=lStart;$("#lCont").focus()}
+
+/* ---------- tryb: test ---------- */
+function mTest(el){const vp=VL[cur.set],ty=[["mc","Wybór odpowiedzi"],["wr","Pisanie po hiszpańsku"],["tf","Prawda / fałsz"]];if(vp.length)ty.push(["cj","Odmiana czasowników"]);
+ el.innerHTML=`<div class="lq"><h2>Test</h2><p class="mute" style="margin:6px 0 0">Sprawdź się jak na kartkówce. Wynik zapisze się w Twoim panelu.</p>
+ <div class="tset"><label class="sel" for="tNum">Liczba pytań <select id="tNum"><option>5</option><option selected>10</option><option>20</option><option value="0">Wszystkie</option></select></label>
+ <fieldset><legend>Rodzaje pytań</legend>${ty.map(([k,t])=>`<label class="ck"><input type="checkbox" value="${k}" checked>${t}</label>`).join("")}</fieldset></div>
+ <button class="btn pri" id="tGo">Zacznij test</button></div>`;
+ $("#tGo").onclick=()=>{const types=$$("#mode fieldset input:checked").map(i=>i.value);if(!types.length){toast("Wybierz co najmniej jeden rodzaj pytań");return}
+  const p=pool();if(!p.length){toast("Brak słówek w tym wyborze");return}const n=+$("#tNum").value||p.length,src=shuffle(p),Q=[];
+  for(let i=0;i<n;i++){const t=rnd(types);if(t==="cj"){const[v,ps]=rnd(vp);Q.push({t,v,p:rnd(ps)})}else Q.push({t,x:src[i%src.length]})}
+  T={Q,i:0,s:0,miss:[],el};tQ()}}
+function tQ(){const el=T.el;if(T.i>=T.Q.length)return tEnd();const q=T.Q[T.i];q.done=false;
+ const head=`<div class="lh"><div class="seg"><i style="width:${T.i/T.Q.length*100}%;background:var(--pri)"></i></div><div class="lg"><span>Pytanie ${T.i+1} z ${T.Q.length}</span><span>Dobrze: ${T.s}</span></div></div>`;
+ if(q.t==="mc"){const toPl=Math.random()<.5,x=q.x;q.ask=toPl?x.es:x.pl;q.ans=toPl?x.pl:x.es;q.op=mcOpts(x,toPl?"pl":"es",pool());
+  el.innerHTML=head+`<div class="lq"><div class="qlab">Wybierz tłumaczenie</div><div class="ask">${esc(q.ask)}</div><div class="opts">${q.op.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div><div class="fb" id="tFb"></div><div class="acts" id="tActs"></div></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{if(q.done)return;const i=+b.dataset.i,ok=q.op[i]===q.ans;$$(".opt").forEach((z,j)=>{if(q.op[j]===q.ans)z.classList.add("right");else if(j===i)z.classList.add("wrong")});tRes(q,ok)})}
+ else if(q.t==="tf"){const x=q.x,truth=Math.random()<.5,other=rnd(ALL.filter(y=>y.pl!==x.pl));q.ask=`${x.es} = ${truth?x.pl:other.pl}`;q.ans=`${x.es} = ${x.pl}`;
+  el.innerHTML=head+`<div class="lq"><div class="qlab">Prawda czy fałsz?</div><div class="ask">${esc(x.es)}</div><div class="mute" style="font-size:22px">= ${esc(truth?x.pl:other.pl)}</div><div class="opts"><button class="opt" data-v="1"><span class="k">1</span>Prawda</button><button class="opt" data-v="0"><span class="k">2</span>Fałsz</button></div><div class="fb" id="tFb"></div><div class="acts" id="tActs"></div></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{if(q.done)return;const ok=(b.dataset.v==="1")===truth;b.classList.add(ok?"right":"wrong");tRes(q,ok)})}
+ else{const cj=q.t==="cj";q.ask=cj?`${P[q.p]} + ${q.v.split(" – ")[0]}`:q.x.pl;q.ans=cj?V[q.v][q.p]:q.x.es;
+  el.innerHTML=head+`<div class="lq"><div class="qlab">${cj?"Odmień czasownik":"Napisz po hiszpańsku"}</div><div class="ask">${esc(q.ask)}</div><form id="tF"><div class="wrow"><input id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Twoja odpowiedź…" aria-label="Twoja odpowiedź"><button class="btn pri" type="submit">Sprawdź</button></div></form><div class="fb" id="tFb"></div><div class="acts" id="tActs"></div></div>`;
+  if(!TOUCH)$("#tIn").focus();
+  $("#tF").onsubmit=e=>{e.preventDefault();if(q.done){tNext();return}const r=check($("#tIn").value,q.ans);$("#tIn").disabled=true;tRes(q,!!r,r===1)}}}
+function tRes(q,ok,acc){q.done=true;if(ok)T.s++;else T.miss.push([q.ask,q.ans]);
+ if(q.x)rec(q.x.id,ok,ok?undefined:Math.min(sOf(q.x.id),1));else{const d=day();d.a++;if(ok)d.c++;save()}
+ $("#tFb").innerHTML=ok?(acc?`Dobrze! Pamiętaj o akcentach: <b>${esc(q.ans)}</b>`:"Dobrze!"):`Poprawnie: <b>${esc(q.ans)}</b>`;$("#tFb").className="fb "+(ok?"good":"no");
+ $("#tActs").innerHTML=`<button class="btn pri" id="tNx">${T.i+1<T.Q.length?"Dalej":"Zobacz wynik"}</button>`;$("#tNx").onclick=tNext;$("#tNx").focus()}
+function tNext(){T.i++;tQ()}
+function tEnd(){const n=T.Q.length,pct=Math.round(T.s/n*100);U.quizzes.push({t:Date.now(),set:cur.set,s:T.s,n});U.quizzes=U.quizzes.slice(-60);save();checkBadges();
+ T.el.innerHTML=`<div class="lq center"><div style="display:flex;justify-content:center">${ring(T.s,n,pct+"%",150)}</div><h2 style="margin-top:10px">${pct>=90?"¡Excelente!":pct>=60?"¡Muy bien!":"Así así – ćwicz dalej"}</h2>
+ ${T.miss.length?`<p class="mute">Do powtórki:</p><ul class="mis">${T.miss.map(m=>`<li><b>${esc(m[0])}</b> → ${esc(m[1])}</li>`).join("")}</ul>`:"<p>Bez błędów!</p>"}
+ <div class="acts" style="justify-content:center"><button class="btn pri" id="tAg">Nowy test</button>${me?`<a class="btn" href="#panel">Zobacz panel</a>`:""}</div></div>`;$("#tAg").onclick=()=>mTest(T.el)}
+
+/* ---------- tryb: dopasuj ---------- */
+function mMatch(el){const best=U.match[cur.set];
+ el.innerHTML=`<div class="lq center"><h2>Dopasuj</h2><p class="mute">Połącz 6 hiszpańskich słówek z tłumaczeniami jak najszybciej. Za pomyłkę dostajesz +1 s.</p>${best?`<p>Twój rekord w tym zestawie: <b>${fmt(best)}</b></p>`:""}<button class="btn pri big" id="mGo">Start</button></div>`;
+ $("#mGo").onclick=()=>mStart(el)}
+function mStart(el){const pick=[],seen=new Set();for(const x of shuffle(pool().filter(x=>x.es.length<=28&&x.pl.length<=32))){if(seen.has(x.pl)||seen.has(x.es))continue;seen.add(x.pl);seen.add(x.es);pick.push(x);if(pick.length===6)break}
+ if(pick.length<3){toast("Za mało słówek w tym wyborze");return}
+ const tiles=shuffle(pick.flatMap(x=>[{id:x.id,t:x.es},{id:x.id,t:x.pl}]));M={t0:performance.now(),pen:0,left:pick.length,sel:null,n:pick.length};
+ el.innerHTML=`<div class="mtop"><b id="mT">0,0 s</b><button class="btn sm" id="mQ">Przerwij</button></div><div class="mgrid">${tiles.map((x,i)=>`<button class="tile" data-id="${esc(x.id)}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>`;
+ M.iv=setInterval(()=>{const t=$("#mT");if(t)t.textContent=fmt((performance.now()-M.t0)/1000+M.pen)},100);
+ $("#mQ").onclick=()=>{clearInterval(M.iv);mMatch(el)};
+ $$(".tile").forEach(b=>b.onclick=()=>{if(b.classList.contains("gone"))return;$$(".tile.bad").forEach(z=>z.classList.remove("bad"));
+  if(!M.sel){M.sel=b;b.classList.add("sel");return}if(M.sel===b){b.classList.remove("sel");M.sel=null;return}
+  const a=M.sel;M.sel=null;a.classList.remove("sel");
+  if(a.dataset.id===b.dataset.id){rec(b.dataset.id,true);[a,b].forEach(z=>{if(!RM&&z.animate)z.animate([{transform:"scale(1)",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:220}).finished.then(()=>z.classList.add("gone")).catch(()=>z.classList.add("gone"));else z.classList.add("gone")});
+   if(--M.left===0)setTimeout(()=>mEnd(el),260)}
+  else{M.pen+=1;a.classList.add("bad");b.classList.add("bad");const d=day();d.a++;save()}})}
+function mEnd(el){clearInterval(M.iv);const t=(performance.now()-M.t0)/1000+M.pen,best=U.match[cur.set],rec2=!best||t<best;if(rec2)U.match[cur.set]=+t.toFixed(1);save();checkBadges();
+ el.innerHTML=`<div class="lq center"><h2>${rec2?"Nowy rekord!":"Brawo!"}</h2><p style="font-size:40px;font-weight:800;margin:10px 0">${fmt(t)}</p><p class="mute">${M.pen?`W tym ${M.pen} s kary za pomyłki. `:""}${best&&!rec2?`Rekord: ${fmt(best)}`:""}</p><button class="btn pri big" id="mAg">Zagraj jeszcze raz</button></div>`;
+ $("#mAg").onclick=()=>mStart(el)}
+
+/* ---------- tryb: wymowa ---------- */
+function mWym(el){const p=pool();if(!p.length)return empty(el);W={p:U.shuf?shuffle(p):p.slice(),i:0,show:false,auto:false,el};wDraw()}
+function wDraw(){const x=W.p[W.i];
+ W.el.innerHTML=`<div class="wy"><div class="mute small">${W.i+1} / ${W.p.length} · lekcja ${x.l} · ${esc(x.c)}</div><div class="wes">${esc(x.es)}</div><div class="wrd">czytaj mniej więcej: <b>${esc(rd(x.es))}</b></div>
+ <div class="wpl">${W.show?esc(x.pl):`<button class="link" id="wShow">Pokaż tłumaczenie</button>`}</div>
+ <div class="wbtn"><button class="btn pri big" id="wPlay">${I.play}Odsłuchaj</button><button class="btn big" id="wSlow">Wolniej</button></div>
+ <div class="wnav"><button class="ib" id="wPrev" aria-label="Poprzednie słówko">←</button><button class="tog${W.auto?" on":""}" id="wAuto">${I.play}Słuchaj po kolei</button><button class="btn ok" id="wOk">${I.check}Powtórzyłem na głos</button><button class="ib" id="wNext" aria-label="Następne słówko">→</button></div>
+ <p class="mute small" style="margin:18px 0 0">Posłuchaj, powtórz na głos 2–3 razy i porównaj z lektorem. ${TTS?(voice?"":"Nie znaleziono hiszpańskiego głosu w systemie, więc czyta głos domyślny."):"Ta przeglądarka nie obsługuje czytania na głos."}</p></div>`;
+ $("#wPlay").onclick=()=>say(x.es);$("#wSlow").onclick=()=>say(x.es,true);
+ $("#wShow")&&($("#wShow").onclick=()=>{W.show=true;wDraw()});
+ $("#wPrev").onclick=()=>wGo(-1);$("#wNext").onclick=()=>wGo(1);
+ $("#wOk").onclick=()=>{rec(x.id,true);toast("¡Muy bien!");wGo(1)};
+ $("#wAuto").onclick=()=>{W.auto=!W.auto;if(W.auto)wLoop();else{clearTimeout(W.to);if(TTS)speechSynthesis.cancel()}$("#wAuto").classList.toggle("on",W.auto)}}
+function wGo(d){clearTimeout(W.to);W.i=(W.i+d+W.p.length)%W.p.length;W.show=false;wDraw();if(W.auto)wLoop()}
+function wLoop(){if(!W?.auto)return;const x=W.p[W.i];W.show=true;wDraw();say(x.es,false,()=>{if(!W.auto)return;W.to=setTimeout(()=>{if(!W.auto)return;W.i=(W.i+1)%W.p.length;wLoop()},1600)})}
+
+/* ---------- panel ---------- */
+function panel(){if(!me){app.innerHTML=`<div class="page"><div class="lq empty"><div class="av big" style="background:var(--pri);margin:0 auto 14px">${I.user}</div><h2>Zaloguj się, żeby zobaczyć swój panel</h2><p class="mute">Panel pokazuje Twój postęp, serię dni, wyniki testów i odznaki.</p><button class="btn pri" id="pLg">Zaloguj się</button></div></div>`;$("#pLg").onclick=login;return}
+ const t=tot(),kn=knownN(),d=U.days[today()]||{a:0,c:0,sec:0},str=streak(),acc=t.a?Math.round(t.c/t.a*100):0,qz=U.quizzes,avg=qz.length?Math.round(qz.reduce((s,q)=>s+q.s/q.n,0)/qz.length*100):0;
+ const mins=Math.round(t.sec/60),bm=Object.values(U.match);const n=[0,0,0];ALL.forEach(x=>n[sOf(x.id)]++);
+ const hard=ALL.filter(x=>U.cards[x.id]?.w>0).sort((a,b)=>(U.cards[b.id].w-U.cards[b.id].r*.5)-(U.cards[a.id].w-U.cards[a.id].r*.5)).slice(0,8);
+ const kpi=(ic,v,l)=>`<div class="kpi"><span class="ic">${I[ic]}</span><b>${v}</b><span>${l}</span></div>`;
+ app.innerHTML=`<div class="page"><div class="ph"><span class="av big" style="background:${AVC[me]}">${esc(me[0].toUpperCase())}</span><div><h1>Cześć, ${esc(me)}!</h1><p class="mute">${str?`Uczysz się ${str} ${dni(str)} z rzędu. Tak trzymaj!`:"Zacznij dziś, żeby rozpocząć serię."}</p></div><div class="sp"></div><a class="btn pri" href="#${U.last?SETS.find(s=>s.k===U.last.set).h:"lekcja-1"}">Ucz się dalej</a><button class="btn" id="pOut">Wyloguj</button></div>
+ <div class="kpis">${kpi("flame",str,"seria dni")}${kpi("check",kn+"<span class='small mute'> / "+ALL.length+"</span>","opanowane słówka")}${kpi("target",d.a+"<span class='small mute'> / "+U.goal+"</span>","odpowiedzi dziś")}${kpi("chart",acc+"%","skuteczność")}${kpi("clock",mins+" min","czas nauki")}${kpi("trophy",qz.length?avg+"%":"–","średni wynik testów")}</div>
+ <div class="cgrid">
+ <div class="box"><h3>Opanowane słówka</h3><p class="cap">Ile słówek znasz – ostatnie 14 dni</p><div class="ch" data-ch="area"></div></div>
+ <div class="box"><h3>Aktywność</h3><p class="cap">Odpowiedzi dziennie, przerywana linia to Twój cel (${U.goal})</p><div class="ch" data-ch="bars"></div></div>
+ <div class="box"><h3>Postęp w lekcjach</h3><p class="cap">Zielone – opanowane, żółte – w trakcie nauki</p>${SETS.filter(s=>s.k!=="all").map(s=>{const a=ALL.filter(x=>inSet(x,s.k)),n2=a.filter(x=>sOf(x.id)===2).length,n1=a.filter(x=>sOf(x.id)===1).length;return `<div class="srow"><a href="#${s.h}">${s.t}</a><div class="mbar"><i class="a" style="width:${n2/a.length*100}%"></i><i class="b" style="width:${n1/a.length*100}%"></i></div><b>${Math.round(n2/a.length*100)}%</b></div>`}).join("")}</div>
+ <div class="box"><h3>Wszystkie słówka</h3><p class="cap">${ALL.length} pojęć ze wszystkich lekcji</p><div class="dn">${donut([n[2],n[1],n[0]])}<div class="leg"><span><i class="d d2"></i>Opanowane: <b>${n[2]}</b></span><span><i class="d d1"></i>Uczę się: <b>${n[1]}</b></span><span><i class="d d0"></i>Nowe: <b>${n[0]}</b></span></div></div></div>
+ <div class="box wide2"><h3>Kalendarz nauki</h3><p class="cap">Ostatnie 12 tygodni – im ciemniejszy kwadrat, tym więcej odpowiedzi</p>${heat()}</div>
+ <div class="box"><h3>Wyniki testów</h3><p class="cap">Ostatnie ${Math.min(10,qz.length)} testów</p>${qz.length?`<div class="qb">${qz.slice(-10).map(q=>{const p=Math.round(q.s/q.n*100);return `<div title="${new Date(q.t).toLocaleDateString("pl-PL")} · ${q.s}/${q.n}"><span>${p}%</span><i class="${p===100?"p":""}" style="height:${Math.max(4,p)}%"></i><span>${q.set==="all"?"W":"L"+q.set}</span></div>`}).join("")}</div>`:`<p class="mute">Nie masz jeszcze żadnego testu. Wybierz zestaw i tryb „Test”.</p>`}</div>
+ <div class="box"><h3>Najtrudniejsze słówka</h3><p class="cap">Te, przy których mylisz się najczęściej</p>${hard.length?`<ul class="hard">${hard.map(x=>`<li><b>${esc(x.es)}</b><span class="mute">${esc(x.pl)}</span><span class="stt s0">błędy: ${U.cards[x.id].w}</span></li>`).join("")}</ul><div class="acts"><button class="btn sm" id="pStar">${I.star}Oznacz je gwiazdką</button></div>`:`<p class="mute">Na razie brak błędów. ¡Perfecto!</p>`}</div>
+ <div class="box wide2"><h3>Odznaki</h3><p class="cap">Zdobyte: ${Object.keys(U.badges).length} z ${BD.length}${bm.length?` · najlepszy czas w Dopasuj: ${fmt(Math.min(...bm))}`:""}</p><div class="badges">${BD.map(b=>`<div class="bdg${U.badges[b[0]]?" on":""}"><div class="bi">${I.medal}</div><b>${b[1]}</b><span>${b[2]}</span></div>`).join("")}</div></div>
+ <div class="box wide2"><h3>Ustawienia</h3><div class="setg">
+ <label for="sGoal">Dzienny cel (odpowiedzi) <select id="sGoal">${[10,20,30,50,100].map(v=>`<option${v===U.goal?" selected":""}>${v}</option>`).join("")}</select></label>
+ <label for="sRate">Szybkość lektora <select id="sRate">${[[.8,"Wolno"],[1,"Normalnie"],[1.2,"Szybko"]].map(([v,t])=>`<option value="${v}"${v===U.rate?" selected":""}>${t}</option>`).join("")}</select></label>
+ <label>Automatyczna wymowa na fiszkach <button class="tog${U.auto?" on":""}" id="sAuto">${U.auto?"Włączona":"Wyłączona"}</button></label>
+ <label>Podpowiedź „czytaj:” <button class="tog${U.hint?" on":""}" id="sHint">${U.hint?"Włączona":"Wyłączona"}</button></label>
+ <label>Wyzeruj cały postęp tego konta <button class="btn sm" id="sReset">Wyzeruj</button></label></div></div>
+ </div></div>`;
+ $("#pOut").onclick=logout;
+ $("#pStar")&&($("#pStar").onclick=()=>{hard.forEach(x=>U.stars[x.id]=1);save();toast("Oznaczono gwiazdką – użyj filtra „Tylko oznaczone” w zestawie")});
+ $("#sGoal").onchange=e=>{U.goal=+e.target.value;save();panel()};$("#sRate").onchange=e=>{U.rate=+e.target.value;save();say("¡Hola! ¿Qué tal?")};
+ $("#sAuto").onclick=()=>{U.auto=!U.auto;save();panel()};$("#sHint").onclick=()=>{U.hint=!U.hint;save();panel()};
+ let armed=false;$("#sReset").onclick=e=>{if(!armed){armed=true;e.target.textContent="Na pewno? Kliknij ponownie";setTimeout(()=>{armed=false;if(e.target.isConnected)e.target.textContent="Wyzeruj"},4000);return}
+  const keep={goal:U.goal,rate:U.rate,auto:U.auto,hint:U.hint};U=Object.assign(blank(),keep);flush();toast("Postęp wyzerowany");panel()};
+ drawCharts()}
+function donut(v){const t=v.reduce((a,b)=>a+b,0)||1,r=52,c=2*Math.PI*r,cols=["var(--ok)","var(--yel)","var(--panel2)"];let off=0;
+ return `<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Opanowane ${v[0]}, uczę się ${v[1]}, nowe ${v[2]}">${v.map((x,i)=>{const len=x/t*c,s=`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="20" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return s}).join("")}<text x="70" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${Math.round(v[0]/t*100)}%</text><text x="70" y="88" text-anchor="middle" font-size="12" fill="var(--mute)">opanowane</text></svg>`}
+function lastDays(n){const r=[],d=new Date();d.setDate(d.getDate()-(n-1));for(let i=0;i<n;i++){r.push(dk(d));d.setDate(d.getDate()+1)}return r}
+function heat(){const td=new Date(),wd=(td.getDay()+6)%7,start=new Date(td);start.setDate(td.getDate()-wd-77);const cells=[];
+ for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dk(d),a=U.days[k]?.a||0,fut=d>td,lv=a===0?0:a<5?1:a<15?2:a<30?3:4;
+  cells.push(fut?`<i style="visibility:hidden"></i>`:`<i class="l${lv}${k===today()?" td":""}" title="${lbl(k)}: ${a} odpowiedzi"></i>`)}
+ return `<div class="hm">${cells.join("")}</div><div class="hml">mniej <i style="background:var(--hm0)"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> więcej</div>`.replace(/<i class="l(\d)"><\/i>/g,(m,l)=>`<i class="l${l}" style="background:${["var(--hm0)","color-mix(in srgb,var(--pri) 30%,var(--hm0))","color-mix(in srgb,var(--pri) 55%,var(--hm0))","color-mix(in srgb,var(--pri) 80%,var(--hm0))","var(--pri)"][l]}"></i>`)}
+function drawCharts(){$$(".ch").forEach(el=>{const w=el.clientWidth||300,h=190,pl=34,pr=10,pt=12,pb=26,ks=lastDays(14);
+ if(el.dataset.ch==="area"){let v=0;const prev=Object.keys(U.days).filter(k=>k<ks[0]).sort().pop();if(prev)v=U.days[prev].k||0;
+  const vals=ks.map(k=>{const d=U.days[k];if(d&&d.a>0)v=d.k;return v});vals[vals.length-1]=knownN();
+  const max=Math.max(10,...vals),X=i=>pl+i*(w-pl-pr)/(vals.length-1),Y=y=>pt+(h-pt-pb)*(1-y/max);let g="";
+  for(let j=0;j<=3;j++){const val=Math.round(max*j/3),y=Y(val);g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" class="gl"/><text x="${pl-6}" y="${y+4}" text-anchor="end" class="ax">${val}</text>`}
+  const pts=vals.map((y,i)=>`${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
+  const lab=ks.map((k,i)=>(i%3===1&&i<12)||i===13?`<text x="${X(i)}" y="${h-6}" text-anchor="${i===13?"end":"middle"}" class="ax">${i===13?"dziś":lbl(k)}</text>`:"").join("");
+  el.innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="Opanowane słówka w ostatnich 14 dniach, dziś ${vals[13]}">${g}<polygon points="${pl},${Y(0)} ${pts} ${X(13)},${Y(0)}" class="ar"/><polyline points="${pts}" class="ln"/><circle cx="${X(13)}" cy="${Y(vals[13])}" r="5" class="dt"/><text x="${X(13)-8}" y="${Y(vals[13])-10}" text-anchor="end" class="ax" style="font-weight:800;fill:var(--ink)">${vals[13]}</text>${lab}</svg>`}
+ else{const vals=ks.map(k=>U.days[k]?.a||0),max=Math.max(U.goal*1.15,...vals,5),bw=(w-pl-pr)/vals.length,Y=y=>pt+(h-pt-pb)*(1-y/max);let g="";
+  for(let j=0;j<=2;j++){const val=Math.round(max*j/2),y=Y(val);g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" class="gl"/><text x="${pl-6}" y="${y+4}" text-anchor="end" class="ax">${val}</text>`}
+  const bars=vals.map((v,i)=>v?`<rect x="${pl+i*bw+bw*.18}" y="${Y(v)}" width="${bw*.64}" height="${Y(0)-Y(v)}" rx="3" class="${i===13?"bt":"bb"}"><title>${lbl(ks[i])}: ${v}</title></rect>`:"").join("");
+  const lab=ks.map((k,i)=>(i%3===1&&i<12)||i===13?`<text x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="${i===13?"end":"middle"}" class="ax">${i===13?"dziś":lbl(k)}</text>`:"").join("");
+  el.innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="Odpowiedzi dziennie w ostatnich 14 dniach, dziś ${vals[13]}">${g}${bars}<line x1="${pl}" x2="${w-pr}" y1="${Y(U.goal)}" y2="${Y(U.goal)}" class="goal"/>${lab}</svg>`}})}
+const ro=new ResizeObserver(()=>{if(location.hash==="#panel")drawCharts()});ro.observe(app);
+
+/* ---------- ściąga ---------- */
+function sheet(){const k=store.get("hf_sheet","all");
+ app.innerHTML=`<div class="page"><h1 class="st">Ściąga z gramatyki</h1><div class="chips">${SETS.map(s=>`<button class="tog${s.k===k?" on":""}" data-k="${s.k}">${s.t}</button>`).join("")}</div>${$("#sheetT").innerHTML}</div>`;
+ const f=k=>{$$(".sheet section").forEach(s=>s.classList.toggle("hide",k!=="all"&&!s.dataset.l.split(" ").includes(k)));$$(".chips .tog").forEach(b=>b.classList.toggle("on",b.dataset.k===k))};
+ $$(".chips .tog").forEach(b=>b.onclick=()=>{store.set("hf_sheet",b.dataset.k);f(b.dataset.k)});f(k)}
+
+/* ---------- odmiana ---------- */
+function conjView(){app.innerHTML=`<div class="page"><h1 class="st">Odmiana czasowników</h1><p class="mute sub">Wpisz formy dla wszystkich osób i sprawdź się. Ser, tener i vivir (ja / on) były na lekcji 2, pełna odmiana na lekcji 3.</p>
+ <div class="cgrid2"><div class="lq"><label class="sel" for="vSel">Czasownik <select id="vSel">${Object.keys(V).map(v=>`<option>${esc(v)}</option>`).join("")}</select></label><div class="conj" id="vGrid"></div>
+ <div class="acts"><button class="btn pri" id="vCheck">Sprawdź</button><button class="btn" id="vShow">Pokaż odpowiedzi</button><button class="btn" id="vSay">${I.sound}Odsłuchaj</button><button class="btn" id="vClear">Wyczyść</button></div><div class="fb" id="vFb"></div></div>
+ <div class="box"><h3>Końcówki czasowników regularnych</h3><div class="scroll"><table><tr><th></th><th>-ar</th><th>-er</th><th>-ir</th></tr><tr><td>yo</td><td>-o</td><td>-o</td><td>-o</td></tr><tr><td>tú</td><td>-as</td><td>-es</td><td>-es</td></tr><tr><td>él/ella/usted</td><td>-a</td><td>-e</td><td>-e</td></tr><tr><td>nosotros</td><td>-amos</td><td>-emos</td><td>-imos</td></tr><tr><td>vosotros</td><td>-áis</td><td>-éis</td><td>-ís</td></tr><tr><td>ellos/ustedes</td><td>-an</td><td>-en</td><td>-en</td></tr></table></div>
+ <div class="tip2"><b>ja → -o, ty → -s.</b> Ser, tener i llamarse są nieregularne, więc trzeba je wykuć.</div></div></div></div>`;
+ const draw=()=>{$("#vGrid").innerHTML=P.map((p,i)=>`<label for="v${i}">${p}</label><input id="v${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><span id="m${i}" style="font-weight:800"></span>`).join("");$("#vFb").textContent=""};
+ $("#vSel").onchange=draw;$("#vClear").onclick=draw;
+ $("#vCheck").onclick=()=>{const f=V[$("#vSel").value];let g=0;f.forEach((a,i)=>{const r=check($("#v"+i).value,a),m=$("#m"+i);m.textContent=r?"✓":"✗";m.style.color=r?"var(--ok)":"var(--bad)";if(r)g++});const d=day();d.a+=6;d.c+=g;save();checkBadges();
+  $("#vFb").textContent=g===6?"¡Perfecto! Wszystko dobrze.":`${g} / 6 poprawnie. Kliknij „Pokaż odpowiedzi”, żeby zobaczyć resztę.`;$("#vFb").className="fb "+(g===6?"good":"no")};
+ $("#vShow").onclick=()=>V[$("#vSel").value].forEach((a,i)=>{$("#v"+i).value=a;$("#m"+i).textContent=""});
+ $("#vSay").onclick=()=>{const f=V[$("#vSel").value];say(P.map((p,i)=>p.split(" / ")[0]+" "+f[i]).join(", "))};draw()}
+
+/* ---------- klawiatura ---------- */
+document.addEventListener("keydown",e=>{if($(".modal")){if(e.key==="Escape")closeModal();return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!SETS.some(s=>"#"+s.h===location.hash))return;const k=e.key;
+ if(cur.mode==="fiszki"&&F){if(k===" "){e.preventDefault();fFlip()}else if(k==="ArrowRight")fAnswer(true);else if(k==="ArrowLeft")fAnswer(false);else if(k==="s"||k==="S"){const x=F.deck[F.i];x&&say(x.es)}else if(k==="f"||k==="F")fs(!$("#fsWrap.fs"));else if(k==="Escape")fs(false)}
+ else if(cur.mode==="wymowa"&&W){if(k===" "){e.preventDefault();say(W.p[W.i].es)}else if(k==="ArrowRight")wGo(1);else if(k==="ArrowLeft")wGo(-1)}
+ else if(/^[1-4]$/.test(k)){const b=$$("#mode .opt")[+k-1];b&&b.click()}
+ else if(k==="Enter"){const b=$("#lNx")||$("#tNx");b&&(e.preventDefault(),b.click())}});
+
+renderTop();checkBadges();route();
 }
 </script>
 </body>
