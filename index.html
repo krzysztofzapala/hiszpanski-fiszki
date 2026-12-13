@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiszpański: fiszki i quiz</title>
-<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach z animacją odwracania i trybem pełnoekranowym, przełącznik trybu ciemnego, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
+<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach z animacją przesuwania i trybem pełnoekranowym, przełącznik trybu ciemnego, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -438,7 +438,7 @@ function build(){deck=shuffle(pool().filter(x=>!known[x.id]));next()}
 function next(){cur=deck.shift()||null;flipped=false;draw()}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,cardEl=$("#card");let busy=false;
 function anim(kf,ms){if(RM||!cardEl.animate)return Promise.resolve();return cardEl.animate(kf,{duration:ms,easing:"ease-in-out"}).finished.catch(()=>{})}
-async function advance(d){busy=true;await anim([{transform:"none",opacity:1},{transform:`translateX(${d*90}px) rotate(${d*5}deg)`,opacity:0}],190);next();await anim([{transform:`translateX(${-d*50}px)`,opacity:0},{transform:"none",opacity:1}],220);busy=false}
+async function advance(d){busy=true;await anim([{transform:"none",opacity:1},{transform:`translateX(${d*90}px)`,opacity:0}],190);next();await anim([{transform:`translateX(${-d*50}px)`,opacity:0},{transform:"none",opacity:1}],220);busy=false}
 function draw(){
  const p=pool(),k=p.filter(x=>known[x.id]).length,pct=p.length?Math.round(k/p.length*100):0;
  $("#pBig").textContent=pct+"%";$("#pBar").style.width=pct+"%";
@@ -452,7 +452,7 @@ function draw(){
  $("#cNote").textContent=cur.n;$("#cBack").classList.toggle("hidden",!flipped);$("#cNote").classList.toggle("hidden",!flipped||!cur.n);
  $("#cHint").innerHTML=flipped?"Oceń się poniżej":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
 }
-async function flip(){if(!cur||busy)return;busy=true;await anim([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],150);flipped=!flipped;draw();await anim([{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"}],170);busy=false}
+function flip(){if(!cur||busy)return;flipped=!flipped;draw()}
 function answer(ok){if(!cur||busy)return;if(!flipped){flip();return}
  if(ok){known[cur.id]=1;store.set("es_known",known)}else{deck.splice(Math.min(3,deck.length),0,cur)}advance(ok?1:-1)}
 /* full screen */
