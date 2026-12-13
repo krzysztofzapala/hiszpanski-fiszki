@@ -118,7 +118,7 @@ header .wrap{position:relative;display:flow-root}
 #fsWrap.fs .card .front{font-size:clamp(36px,8vw,84px)}
 #fsWrap.fs .card .back{font-size:clamp(26px,5vw,54px)}
 #fsWrap.fs .row button{min-height:60px;font-size:18px}
-.stage{perspective:1400px}
+@media(hover:none) and (pointer:coarse){button .small{display:none}}
 @media(prefers-reduced-motion:no-preference){.card,.opts button{transition:border-color .15s,background .15s}
 #fsWrap.fs{animation:fsIn .35s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes fsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}}
@@ -416,6 +416,7 @@ const VL={"1":[],"2":[["ser – być",[0,2]],["tener – mieć",[0,2]],["vivir �
 VL["3"]=VL.all=Object.keys(V).map(v=>[v,[0,1,2,3,4,5]]);
 const ALL = []; Object.entries(D).forEach(([c,a])=>a.forEach(x=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],l:String(x[2]),n:x[3]||""})));
 const $ = s=>document.querySelector(s);
+const TOUCH=matchMedia("(hover: none) and (pointer: coarse)").matches;
 const esc = s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -468,7 +469,7 @@ function draw(){
  $("#cCat").textContent=`Lekcja ${cur.l} · ${cur.c}`;$("#cSide").textContent=dir==="es"?"ES":"PL";
  $("#cFront").textContent=dir==="es"?cur.es:cur.pl;$("#cBack").textContent=dir==="es"?cur.pl:cur.es;
  $("#cNote").textContent=cur.n;$("#cBack").classList.toggle("hidden",!flipped);$("#cNote").classList.toggle("hidden",!flipped||!cur.n);
- $("#cHint").innerHTML=flipped?"Oceń się poniżej":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
+ $("#cHint").innerHTML=flipped?"Oceń się poniżej":TOUCH?"Dotknij karty, żeby zobaczyć odpowiedź":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
 }
 function flip(){if(!cur||busy)return;flipped=!flipped;draw()}
 function answer(ok){if(!cur||busy)return;if(!flipped){flip();return}
