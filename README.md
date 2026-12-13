@@ -1,9 +1,7 @@
 # Hiszpański: fiszki i quiz
 
-Strona do nauki hiszpańskiego od zera: fiszki, quiz, trener odmiany czasowników i ściąga z gramatyki.
+Aplikacja do nauki hiszpańskiego od zera w stylu Quizlet: fiszki, ucz się, test, dopasuj, wymowa, ściąga z gramatyki i trener odmiany. Konta: test, db, kz (sama nazwa, bez hasła) z panelem postępu.
 
-👉 **Otwórz:** https://htmlpreview.github.io/?https://github.com/krzysztofzapala/hiszpanski-fiszki/blob/main/index.html
+👉 **Otwórz:** https://krzysztofzapala.github.io/hiszpanski-fiszki/
 
-(Docelowo także: https://krzysztofzapala.github.io/hiszpanski-fiszki/)
-
-Postęp w fiszkach zapisuje się w przeglądarce każdej osoby osobno.
+Postęp zapisuje się w przeglądarce na danym urządzeniu, osobno dla każdego konta.
