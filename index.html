@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiszpański: fiszki i quiz</title>
-<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
+<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach z animacją odwracania i trybem pełnoekranowym, przełącznik trybu ciemnego, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,11 +85,30 @@ td b{color:var(--redd)}
 .hidden{display:none!important}
 .mistakes li{margin:4px 0}
 kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 5px}
-@media(prefers-reduced-motion:no-preference){.card,.opts button{transition:border-color .15s,background .15s}}
+header .wrap{position:relative}
+#theme{position:absolute;top:0;right:0;background:rgba(0,0,0,.22);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:999px;min-height:40px;padding:6px 14px;font-size:15px}
+#theme svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+@media(max-width:560px){h1{padding-right:0;margin-top:52px}}
+@media(min-width:561px){h1{padding-right:170px}}
+.fsbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.fsbar .small{flex:1}
+.fsbar button{min-height:40px;padding:6px 14px;font-size:15px}
+#fsClose{display:none}
+#fsWrap.fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
+#fsWrap.fs #fsOpen{display:none}#fsWrap.fs #fsClose{display:inline-block}
+#fsWrap.fs .card{flex:1;min-height:0;box-shadow:0 18px 0 -6px var(--yel)}
+#fsWrap.fs .card .front{font-size:clamp(36px,8vw,84px)}
+#fsWrap.fs .card .back{font-size:clamp(26px,5vw,54px)}
+#fsWrap.fs .row button{min-height:60px;font-size:18px}
+.stage{perspective:1400px}
+@media(prefers-reduced-motion:no-preference){.card,.opts button{transition:border-color .15s,background .15s}
+#fsWrap.fs{animation:fsIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
 <header><div class="band"><div class="wrap">
+<button id="theme" aria-label="Zmień motyw"></button>
 <h1>¡Vamos! Hiszpański od zera</h1>
 <p>Słówka, zwroty i gramatyka z zajęć razem z pracami domowymi. Wybierz lekcję albo ucz się wszystkiego naraz: fiszki, quiz, odmiana i ściąga.</p>
 <nav role="tablist">
@@ -110,13 +129,16 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <div class="band" id="t-fiszki"><div class="wrap">
 <div class="chips" id="cats"></div>
 <div class="grid">
-<div>
+<div id="fsWrap">
+<div class="fsbar"><span class="small" id="fsInfo"></span><button id="fsOpen">Pełny ekran <span class="small">(F)</span></button><button id="fsClose">Zamknij <span class="small">(Esc)</span></button></div>
+<div class="stage" style="display:flex;flex:1;flex-direction:column;min-height:0">
 <div class="card" id="card" tabindex="0" role="button" aria-label="Fiszka – kliknij, aby odwrócić">
 <span class="cat" id="cCat"></span><span class="side" id="cSide"></span>
 <div class="front" id="cFront"></div>
 <div class="back hidden" id="cBack"></div>
 <div class="note hidden" id="cNote"></div>
 <div class="hint" id="cHint">Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź</div>
+</div>
 </div>
 <div class="row">
 <button class="bad" id="bNo">Jeszcze nie umiem <span class="small">(←)</span></button>
@@ -414,10 +436,14 @@ function renderCats(){$("#cats").innerHTML=catsFor().map(c=>`<button aria-presse
  document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;store.set("es_cat",cat);renderCats();build()})}
 function build(){deck=shuffle(pool().filter(x=>!known[x.id]));next()}
 function next(){cur=deck.shift()||null;flipped=false;draw()}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,cardEl=$("#card");let busy=false;
+function anim(kf,ms){if(RM||!cardEl.animate)return Promise.resolve();return cardEl.animate(kf,{duration:ms,easing:"ease-in-out"}).finished.catch(()=>{})}
+async function advance(d){busy=true;await anim([{transform:"none",opacity:1},{transform:`translateX(${d*90}px) rotate(${d*5}deg)`,opacity:0}],190);next();await anim([{transform:`translateX(${-d*50}px)`,opacity:0},{transform:"none",opacity:1}],220);busy=false}
 function draw(){
  const p=pool(),k=p.filter(x=>known[x.id]).length,pct=p.length?Math.round(k/p.length*100):0;
  $("#pBig").textContent=pct+"%";$("#pBar").style.width=pct+"%";
  $("#pTxt").textContent=`${lesName()}, dział „${cat}”: umiesz ${k} z ${p.length} kart. W tej rundzie zostało: ${cur?deck.length+1:0}.`;
+ $("#fsInfo").textContent=`${lesName()} · zostało ${cur?deck.length+1:0} · umiesz ${k}/${p.length}`;
  $("#bDir").textContent=dir==="es"?"Kierunek: hiszpański → polski":"Kierunek: polski → hiszpański";
  const on=!!cur;$("#bNo").disabled=!on;$("#bYes").disabled=!on;
  if(!cur){$("#cCat").textContent="";$("#cSide").textContent="";$("#cFront").textContent="¡Muy bien!";$("#cBack").textContent=k===p.length?"Umiesz wszystko z tego zakresu. Wyzeruj postęp albo wybierz inną lekcję.":"Runda skończona.";$("#cBack").classList.remove("hidden");$("#cNote").classList.add("hidden");$("#cHint").textContent="";return}
@@ -426,16 +452,32 @@ function draw(){
  $("#cNote").textContent=cur.n;$("#cBack").classList.toggle("hidden",!flipped);$("#cNote").classList.toggle("hidden",!flipped||!cur.n);
  $("#cHint").innerHTML=flipped?"Oceń się poniżej":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
 }
-function flip(){if(cur){flipped=!flipped;draw()}}
-function answer(ok){if(!cur)return;if(!flipped){flipped=true;draw();return}
- if(ok){known[cur.id]=1;store.set("es_known",known)}else{deck.splice(Math.min(3,deck.length),0,cur)}next()}
+async function flip(){if(!cur||busy)return;busy=true;await anim([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],150);flipped=!flipped;draw();await anim([{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"}],170);busy=false}
+function answer(ok){if(!cur||busy)return;if(!flipped){flip();return}
+ if(ok){known[cur.id]=1;store.set("es_known",known)}else{deck.splice(Math.min(3,deck.length),0,cur)}advance(ok?1:-1)}
+/* full screen */
+const fsW=$("#fsWrap"),isFs=()=>fsW.classList.contains("fs");
+function fs(on){if(on===isFs())return;fsW.classList.toggle("fs",on);document.body.style.overflow=on?"hidden":"";
+ try{if(on&&fsW.requestFullscreen&&!document.fullscreenElement)fsW.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ cardEl.focus({preventScroll:true})}
+$("#fsOpen").onclick=()=>fs(true);$("#fsClose").onclick=()=>fs(false);
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&isFs())fs(false)});
+/* theme */
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const sv={moon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>'};
+const effDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
+function drawTheme(){$("#theme").innerHTML=effDark()?sv.sun+"Tryb jasny":sv.moon+"Tryb ciemny"}
+const savedTheme=store.get("es_theme",null);if(savedTheme)root.dataset.theme=savedTheme;
+$("#theme").onclick=()=>{const t=effDark()?"light":"dark";root.dataset.theme=t;store.set("es_theme",t);drawTheme()};
+mq.addEventListener?.("change",drawTheme);drawTheme();
 $("#card").onclick=flip;
 $("#bYes").onclick=()=>answer(true);$("#bNo").onclick=()=>answer(false);
 $("#bDir").onclick=()=>{dir=dir==="es"?"pl":"es";store.set("es_dir",dir);flipped=false;draw()};
 $("#bShuf").onclick=build;
 $("#bReset").onclick=()=>{pool().forEach(x=>delete known[x.id]);store.set("es_known",known);build()};
 document.addEventListener("keydown",e=>{if($("#t-fiszki").classList.contains("hidden")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
- if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")answer(true);else if(e.key==="ArrowLeft")answer(false)});
+ if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")answer(true);else if(e.key==="ArrowLeft")answer(false);
+ else if(e.key==="f"||e.key==="F")fs(!isFs());else if(e.key==="Escape")fs(false)});
 
 /* quiz */
 const norm=s=>s.toLowerCase().replace(/[¿?¡!.,…;:()]/g," ").replace(/\s+/g," ").trim();
