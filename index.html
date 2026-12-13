@@ -44,7 +44,7 @@ svg{flex:none}
 .btn.sm{min-height:38px;padding:6px 12px;font-size:15px}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.5;cursor:default}
-.chipu{display:flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:700}
+#tUser{flex:none}.chipu{flex:none;display:flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:700}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
 .av.big{width:64px;height:64px;font-size:28px}
 .bnav{display:none}
@@ -153,7 +153,7 @@ legend{font-weight:700;color:var(--mute);padding:0 6px}
 .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .mtop b{font-size:28px;font-variant-numeric:tabular-nums}
 .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{min-height:110px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);border:3px solid transparent;padding:10px;font-weight:600;text-align:center;cursor:pointer;font-size:16px;overflow-wrap:anywhere}
+.tile{overflow-wrap:break-word;hyphens:manual;min-height:110px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);border:3px solid transparent;padding:10px;font-weight:600;text-align:center;cursor:pointer;font-size:16px}
 .tile.sel{border-color:var(--pri);background:var(--pril)}
 .tile.bad{border-color:var(--bad);background:var(--badl)}
 .tile.gone{visibility:hidden}
@@ -244,6 +244,7 @@ td b{color:var(--pritx)}
 .modal{position:fixed;inset:0;background:rgba(10,9,45,.6);display:grid;place-items:center;z-index:80;padding:16px}
 .dlg{background:var(--panel);border-radius:20px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .dlg h2{font-size:26px;margin-bottom:6px}
+.dlg{position:relative}.dlg .cls{position:absolute;top:12px;right:12px}
 .dlg input{width:100%;margin:14px 0 6px}
 .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:0 0 10px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:90;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
@@ -278,11 +279,15 @@ td b{color:var(--pritx)}
  .term .te{grid-column:2;grid-row:1/3}
  .opts{grid-template-columns:minmax(0,1fr)}
  .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .tile{min-height:88px;font-size:15px}
+ .tile{min-height:84px;font-size:14px;padding:6px 4px;line-height:1.25}
+ .toast{top:66px;bottom:auto}
+ @keyframes tin{from{opacity:0;transform:translate(-50%,-10px)}}
+ .hard li{grid-template-columns:minmax(0,1fr) auto}.hard li .mute{grid-column:1;grid-row:2}.hard li .stt{grid-column:2;grid-row:1/3;align-self:center}
+ .opt .k{display:none}
  .fc{min-height:min(50vh,400px)}
  .round{width:56px;height:56px}
  .keys{display:none}
- .chipu span{display:none}.chipu{padding:4px}
+ .chipu span:not(.av){display:none}.chipu{padding:4px}
 }
 @media(prefers-reduced-motion:no-preference){
  #fsWrap.fs{animation:fsIn .3s cubic-bezier(.2,.9,.3,1.15)}
@@ -579,10 +584,10 @@ function renderTop(){$("#tUser").innerHTML=me?`<a class="chipu" href="#panel" ti
  if(!me)$("#loginB").onclick=login}
 function modal(html){closeModal();const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m);return m}
 function closeModal(){$(".modal")?.remove()}
-function login(){const m=modal(`<h2>Zaloguj się</h2><p class="mute" style="margin:0">Wpisz nazwę użytkownika. Hasło nie jest potrzebne.</p>
+function login(){const m=modal(`<button class="ib sm cls" id="lgX" aria-label="Zamknij">${I.x}</button><h2>Zaloguj się</h2><p class="mute" style="margin:0">Wpisz nazwę użytkownika. Hasło nie jest potrzebne.</p>
 <form id="lgF"><label class="hide" for="lgN">Nazwa użytkownika</label><input id="lgN" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Nazwa użytkownika"><p class="err" id="lgE"></p>
 <button class="btn pri wide" type="submit">Zaloguj</button></form><p class="mute small" style="margin:14px 0 0">Postęp zapisuje się w tej przeglądarce, osobno dla każdego konta.</p>`);
- $("#lgN").focus();
+ $("#lgX").onclick=closeModal;if(!TOUCH)$("#lgN").focus();
  $("#lgF").onsubmit=e=>{e.preventDefault();const n=$("#lgN").value.trim().toLowerCase();if(!ACC.includes(n)){$("#lgE").textContent="Nie ma takiego użytkownika.";return}
   flush();const G=U,wasGuest=!me;me=n;store.set("hf_me",me);U=load();closeModal();renderTop();
   if(wasGuest&&Object.keys(G.cards).length&&!Object.keys(U.cards).length){for(const k of ["cards","stars","days","quizzes","match","badges","pron","last"])U[k]=G[k];flush();store.set("hf_u__gosc",null);toast("Cześć, "+me+"! Postęp sprzed logowania jest teraz na Twoim koncie")}else toast("Cześć, "+me+"!");if(location.hash==="#panel")route();else location.hash="#panel"}}
@@ -716,12 +721,12 @@ function lPick(i){if(L.done)return;L.done=true;const x=L.x,ans=x.pl,ok=L.mc[i]==
  $$(".opt").forEach((b,j)=>{if(L.mc[j]===ans)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
  rec(x.id,ok,ok?1:0);L.res.push([x,ok]);
  if(ok){$("#lFb").textContent=rnd(["Super!","Dobrze!","¡Muy bien!","Świetnie!"]);$("#lFb").className="fb good";L.to=setTimeout(lNext,850)}
- else{$("#lFb").textContent="Nie tym razem. Poprawna odpowiedź jest na zielono.";$("#lFb").className="fb no";if(!L.re[x.id]){L.re[x.id]=1;L.round.push(x)}$("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>`;$("#lNx").onclick=lNext;$("#lNx").focus()}}
+ else{$("#lFb").textContent="Nie tym razem. Poprawna odpowiedź jest na zielono.";$("#lFb").className="fb no";if(!L.re[x.id]){L.re[x.id]=1;L.round.push(x)}$("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>`;$("#lNx").onclick=lNext;$("#lNx").focus({preventScroll:true});seeFb("#lActs")}}
 function lWrite(v){if(L.done)return;L.done=true;const x=L.x,r=check(v,x.es);$("#lIn").disabled=true;
  rec(x.id,!!r,r?2:1);L.res.push([x,!!r]);if(U.auto)say(x.es);
  if(r){$("#lFb").innerHTML=r===2?"Świetnie! Opanowane.":`Dobrze! Pamiętaj o akcentach: <b>${esc(x.es)}</b>`;$("#lFb").className="fb good";$("#lActs").innerHTML="";L.to=setTimeout(lNext,r===2?900:2000)}
  else{$("#lFb").innerHTML=`Poprawnie: <b>${esc(x.es)}</b>${v.trim()?`<br><span class="mute">Twoja odpowiedź: ${esc(v)}</span>`:""}`;$("#lFb").className="fb no";if(!L.re[x.id]){L.re[x.id]=1;L.round.push(x)}
-  $("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>${v.trim()?`<button class="btn" id="lOv">Moja odpowiedź była dobra</button>`:""}`;$("#lNx").onclick=lNext;
+  $("#lActs").innerHTML=`<button class="btn pri" id="lNx">Dalej</button>${v.trim()?`<button class="btn" id="lOv">Moja odpowiedź była dobra</button>`:""}`;$("#lNx").onclick=lNext;seeFb("#lActs");
   $("#lOv")&&($("#lOv").onclick=()=>{const c=C(x.id);c.s=2;c.w=Math.max(0,c.w-1);c.r++;const d=day();d.c++;d.k=knownN();L.res[L.res.length-1][1]=true;save();lNext()})}}
 function lNext(){clearTimeout(L.to);L.i++;lQ();terms()}
 function lEnd(){const ok=L.res.filter(r=>r[1]).length;
@@ -750,10 +755,11 @@ function tQ(){const el=T.el;if(T.i>=T.Q.length)return tEnd();const q=T.Q[T.i];q.
   el.innerHTML=head+`<div class="lq"><div class="qlab">${cj?"Odmień czasownik":"Napisz po hiszpańsku"}</div><div class="ask">${esc(q.ask)}</div><form id="tF"><div class="wrow"><input id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Twoja odpowiedź…" aria-label="Twoja odpowiedź"><button class="btn pri" type="submit">Sprawdź</button></div></form><div class="fb" id="tFb"></div><div class="acts" id="tActs"></div></div>`;
   if(!TOUCH)$("#tIn").focus();
   $("#tF").onsubmit=e=>{e.preventDefault();if(q.done){tNext();return}const r=check($("#tIn").value,q.ans);$("#tIn").disabled=true;tRes(q,!!r,r===1)}}}
+const seeFb=id=>{const e=$(id);if(e&&e.getBoundingClientRect().bottom>innerHeight-80)e.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})};
 function tRes(q,ok,acc){q.done=true;if(ok)T.s++;else T.miss.push([q.ask,q.ans]);
  if(q.x)rec(q.x.id,ok,ok?undefined:Math.min(sOf(q.x.id),1));else{const d=day();d.a++;if(ok)d.c++;save()}
  $("#tFb").innerHTML=ok?(acc?`Dobrze! Pamiętaj o akcentach: <b>${esc(q.ans)}</b>`:"Dobrze!"):`Poprawnie: <b>${esc(q.ans)}</b>`;$("#tFb").className="fb "+(ok?"good":"no");
- $("#tActs").innerHTML=`<button class="btn pri" id="tNx">${T.i+1<T.Q.length?"Dalej":"Zobacz wynik"}</button>`;$("#tNx").onclick=tNext;$("#tNx").focus()}
+ $("#tActs").innerHTML=`<button class="btn pri" id="tNx">${T.i+1<T.Q.length?"Dalej":"Zobacz wynik"}</button>`;$("#tNx").onclick=tNext;$("#tNx").focus({preventScroll:true});seeFb("#tActs")}
 function tNext(){T.i++;tQ()}
 function tEnd(){const n=T.Q.length,pct=Math.round(T.s/n*100);U.quizzes.push({t:Date.now(),set:cur.set,s:T.s,n});U.quizzes=U.quizzes.slice(-60);save();checkBadges();
  T.el.innerHTML=`<div class="lq center"><div style="display:flex;justify-content:center">${ring(T.s,n,pct+"%",150)}</div><h2 style="margin-top:10px">${pct>=90?"¡Excelente!":pct>=60?"¡Muy bien!":"Así así – ćwicz dalej"}</h2>
