@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiszpański: fiszki i quiz</title>
-<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera: fiszki ze słówkami z zajęć podzielone na działy, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyką. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
+<meta name="claude:search" content="Interaktywna strona do nauki hiszpańskiego od zera, podzielona na lekcje z pracą domową albo wszystko naraz: fiszki ze słówkami w działach, quiz z wyborem i wpisywaniem odpowiedzi, trener odmiany czasowników ser, tener, llamarse, trabajar, comer, vivir oraz ściąga z gramatyki. Czerwono-żółta kolorystyka hiszpańskiej flagi. Działa jak Quizlet albo Anki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -25,8 +25,16 @@ header p{margin:0;max-width:60ch;opacity:.92}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 nav button{background:rgba(255,255,255,.14);color:#fff;border:2px solid transparent}
 nav button[aria-selected=true]{background:var(--yel);color:#1d1310}
+.lesbar{background:var(--chip);border-bottom:2px solid var(--line)}
+.lesbar .band{padding-block:14px}
+.lesbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lesbar span{font-weight:500;margin-right:4px}
+.lesbar button{min-height:42px;border-radius:999px;padding:6px 14px}
+.lesbar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lesbar small{display:block;width:100%;color:var(--mute);font-size:14px}
 button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
 button.pri{background:var(--red);border-color:var(--red);color:#fff}
 button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 button.bad{background:var(--panel);border-color:var(--bad);color:var(--bad)}
@@ -36,8 +44,8 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border
 .chips button[aria-pressed=true]{background:var(--chip);border-color:var(--yel)}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;min-height:min(52vh,380px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 22px;cursor:pointer;position:relative;box-shadow:0 14px 0 -6px var(--yel)}
-.card .cat{position:absolute;top:14px;left:18px;font-size:14px;color:var(--mute)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;min-height:min(52vh,380px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 22px 28px;cursor:pointer;position:relative;box-shadow:0 14px 0 -6px var(--yel)}
+.card .cat{position:absolute;top:14px;left:18px;font-size:14px;color:var(--mute);text-align:left}
 .card .side{position:absolute;top:14px;right:18px;font-size:14px;color:var(--mute)}
 .card .front{font-size:clamp(28px,5vw,48px);font-weight:700;line-height:1.15}
 .card .back{font-size:clamp(22px,3.6vw,32px);color:var(--redd);font-weight:500;margin-top:14px}
@@ -67,6 +75,7 @@ h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 14px}
 .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .sheet section{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
 .sheet h3{margin:0 0 10px;font-size:19px;color:var(--redd)}
+.sheet .tag{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -82,7 +91,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <body>
 <header><div class="band"><div class="wrap">
 <h1>¡Vamos! Hiszpański od zera</h1>
-<p>Wszystkie słówka, zwroty i gramatyka z zajęć 24.11, 01.12 i 08.12. Ucz się na fiszkach, sprawdź się w quizie i przećwicz odmianę.</p>
+<p>Słówka, zwroty i gramatyka z zajęć razem z pracami domowymi. Wybierz lekcję albo ucz się wszystkiego naraz: fiszki, quiz, odmiana i ściąga.</p>
 <nav role="tablist">
 <button role="tab" data-tab="fiszki" aria-selected="true">Fiszki</button>
 <button role="tab" data-tab="quiz" aria-selected="false">Quiz</button>
@@ -90,6 +99,11 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <button role="tab" data-tab="sciaga" aria-selected="false">Ściąga</button>
 </nav>
 </div></div></header>
+
+<div class="lesbar"><div class="band"><div class="wrap">
+<span>Zakres:</span><div id="les" style="display:contents"></div>
+<small id="lesInfo"></small>
+</div></div></div>
 
 <main>
 <!-- FISZKI -->
@@ -117,7 +131,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <div class="row" style="margin-top:16px">
 <button id="bDir">Kierunek: hiszpański → polski</button>
 <button id="bShuf">Przetasuj</button>
-<button id="bReset">Wyzeruj postęp działu</button>
+<button id="bReset">Wyzeruj postęp</button>
 </div>
 <div class="tip">Karty oznaczone „jeszcze nie umiem” wracają po kilku innych. Karty „umiem” znikają z bieżącej rundy. Postęp zapisuje się w tej przeglądarce.</div>
 </aside>
@@ -141,7 +155,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <h3 style="margin-top:20px">Wynik</h3>
 <div class="big" id="qScore">0 / 0</div>
 <div class="small" id="qProg"></div>
-<div class="tip">Pytania są mieszane: wybór tłumaczenia, wpisywanie po hiszpańsku i odmiana. Przy wpisywaniu akcenty nie są wymagane, ale dostaniesz przypomnienie, gdzie powinny być.</div>
+<div class="tip">Pytania są mieszane: wybór tłumaczenia, wpisywanie po hiszpańsku i odmiana. Quiz bierze tylko materiał z wybranego zakresu. Przy wpisywaniu akcenty nie są wymagane, ale dostaniesz przypomnienie, gdzie powinny być.</div>
 </aside>
 </div>
 </div></div>
@@ -150,6 +164,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <div class="band hidden" id="t-odmiana"><div class="wrap">
 <div class="grid">
 <div class="q">
+<div class="tip hidden" id="vNote" style="margin:0 0 14px"></div>
 <label class="small" for="vSel">Czasownik</label>
 <select id="vSel"></select>
 <div class="conj" id="vGrid"></div>
@@ -177,61 +192,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <div class="band hidden" id="t-sciaga"><div class="wrap">
 <h2>Ściąga z gramatyki</h2>
 <div class="sheet">
-<section><h3>Zaimki osobowe</h3><div class="scroll"><table>
-<tr><td><b>yo</b></td><td>ja</td><td><b>nosotros / nosotras</b></td><td>my</td></tr>
-<tr><td><b>tú</b></td><td>ty</td><td><b>vosotros / vosotras</b></td><td>wy</td></tr>
-<tr><td><b>él</b></td><td>on</td><td><b>ellos</b></td><td>oni</td></tr>
-<tr><td><b>ella</b></td><td>ona</td><td><b>ellas</b></td><td>one</td></tr>
-<tr><td><b>usted</b></td><td>pan/pani</td><td><b>ustedes</b></td><td>państwo</td></tr>
-</table></div>
-<div class="tip"><i>-os</i> = sami mężczyźni albo grupa mieszana, <i>-as</i> = same kobiety. <i>Usted</i> odmienia się jak „on/ona”, tak jak po polsku „pan <b>jest</b>”. Zaimek zwykle się pomija: <i>Soy de Polonia</i>.</div></section>
-
-<section><h3>SER (być) i TENER (mieć)</h3><div class="scroll"><table>
-<tr><th></th><th>ser</th><th>tener</th></tr>
-<tr><td>yo</td><td><b>soy</b></td><td><b>tengo</b></td></tr>
-<tr><td>tú</td><td><b>eres</b></td><td><b>tienes</b></td></tr>
-<tr><td>él/ella/usted</td><td><b>es</b></td><td><b>tiene</b></td></tr>
-<tr><td>nosotros</td><td><b>somos</b></td><td><b>tenemos</b></td></tr>
-<tr><td>vosotros</td><td><b>sois</b></td><td><b>tenéis</b></td></tr>
-<tr><td>ellos/ustedes</td><td><b>son</b></td><td><b>tienen</b></td></tr>
-</table></div>
-<div class="tip">Rymowanka: <b>soy – eres – es, somos – sois – son</b>. Wiek podajesz przez <i>tener</i>: <i>Tengo 22 años</i>. Zmęczenie przez <i>estar</i>: <i>Estoy cansado</i>.</div></section>
-
-<section><h3>LLAMARSE (nazywać się)</h3><div class="scroll"><table>
-<tr><td>yo</td><td><b>me llamo</b></td></tr>
-<tr><td>tú</td><td><b>te llamas</b></td></tr>
-<tr><td>él/ella/usted</td><td><b>se llama</b></td></tr>
-<tr><td>nosotros</td><td><b>nos llamamos</b></td></tr>
-<tr><td>vosotros</td><td><b>os llamáis</b></td></tr>
-<tr><td>ellos/ustedes</td><td><b>se llaman</b></td></tr>
-</table></div>
-<div class="tip">Skojarzenie: <i>llamas</i> to „lamy”. <i>¿Cómo te llamas?</i> = „Jak cię lama woła?”</div></section>
-
-<section><h3>Pytania o osobę</h3><div class="scroll"><table>
-<tr><th>do „ty”</th><th>do „on/ona/pan”</th></tr>
-<tr><td>¿Cómo te llamas?</td><td>¿Cómo se llama?</td></tr>
-<tr><td>¿Cuántos años tienes?</td><td>¿Cuántos años tiene?</td></tr>
-<tr><td>¿Dónde vives?</td><td>¿Dónde vive?</td></tr>
-<tr><td>¿De dónde eres?</td><td>¿De dónde es?</td></tr>
-<tr><td>¿A qué te dedicas?</td><td>¿A qué se dedica?</td></tr>
-</table></div>
-<div class="tip">Do „ty” czasownik kończy się na <b>-s</b>. Nigdy <s>¿De dónde es tú?</s>, tylko <b>¿De dónde eres?</b></div></section>
-
-<section><h3>Rodzajniki</h3><div class="scroll"><table>
-<tr><th></th><th>męski l.p.</th><th>męski l.m.</th><th>żeński l.p.</th><th>żeński l.m.</th></tr>
-<tr><td>określony („ten”)</td><td><b>el</b></td><td><b>los</b></td><td><b>la</b></td><td><b>las</b></td></tr>
-<tr><td>nieokreślony („jakiś”)</td><td><b>un</b></td><td><b>unos</b></td><td><b>una</b></td><td><b>unas</b></td></tr>
-</table></div>
-<div class="tip"><b>el/la</b>: coś znanego lub konkretnego (<i>el perro</i> = ten pies). <b>un/una</b>: coś nowego, jedno z wielu (<i>un perro</i> = jakiś pies).</div></section>
-
-<section><h3>Rodzaj żeński i liczba mnoga</h3>
-<p style="margin:0 0 6px"><b>Rodzaj żeński:</b> -o → -a, a po spółgłosce dodajesz -a.</p>
-<p class="small" style="margin:0 0 10px">el gato → la gata · el chico → la chica · el cocinero → la cocinera · el profesor → la profesora · español → española</p>
-<p style="margin:0 0 6px"><b>Liczba mnoga:</b> po samogłosce dodajesz <b>-s</b>, po spółgłosce <b>-es</b>.</p>
-<p class="small" style="margin:0">el libro → los libros · la casa → las casas · la flor → las flores · la mujer → las mujeres</p>
-<div class="tip">Narodowości: polaco/polaca, español/española, inglés/inglesa, francés/francesa, portugués/portuguesa. Zawód podajesz bez „un”: <i>Soy médico</i>.</div></section>
-
-<section><h3>Wymowa</h3><div class="scroll"><table>
+<section data-l="1"><h3>Wymowa<span class="tag">lekcja 1</span></h3><div class="scroll"><table>
 <tr><td><b>h</b></td><td>nieme</td><td>hola → „ola”</td></tr>
 <tr><td><b>j</b>, <b>g</b>+e/i</td><td>jak polskie „ch”</td><td>jalapeño, ingeniero</td></tr>
 <tr><td><b>gue, gui</b></td><td>„ge, gi”, bez u</td><td>guitarra</td></tr>
@@ -243,101 +204,224 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;p
 <tr><td><b>c</b>+e/i, <b>z</b></td><td>jak angielskie „th”</td><td>oficina, Varsovia (v = b)</td></tr>
 </table></div></section>
 
-<section><h3>Liczby i daty</h3>
+<section data-l="1"><h3>Powitania i samopoczucie<span class="tag">lekcja 1</span></h3><div class="scroll"><table>
+<tr><td><b>¿Qué tal?</b></td><td>Co słychać?</td></tr>
+<tr><td><b>¿Cómo estás?</b></td><td>Jak się masz?</td></tr>
+<tr><td><b>Estoy muy bien</b></td><td>Mam się bardzo dobrze</td></tr>
+<tr><td><b>No muy bien / Muy mal</b></td><td>Niezbyt dobrze / Bardzo źle</td></tr>
+<tr><td><b>¿Y tú?</b></td><td>A ty?</td></tr>
+<tr><td><b>Adiós / Hasta luego</b></td><td>Do widzenia / Na razie</td></tr>
+</table></div>
+<div class="tip">Przykładowy dialog: <i>¡Hola! ¿Qué tal? → Muy bien, gracias. ¿Y tú? → Bien. ¡Adiós! → ¡Hasta luego!</i></div></section>
+
+<section data-l="2 3"><h3>Zaimki osobowe<span class="tag">lekcja 2–3</span></h3><div class="scroll"><table>
+<tr><td><b>yo</b></td><td>ja</td><td><b>nosotros / nosotras</b></td><td>my</td></tr>
+<tr><td><b>tú</b></td><td>ty</td><td><b>vosotros / vosotras</b></td><td>wy</td></tr>
+<tr><td><b>él</b></td><td>on</td><td><b>ellos</b></td><td>oni</td></tr>
+<tr><td><b>ella</b></td><td>ona</td><td><b>ellas</b></td><td>one</td></tr>
+<tr><td><b>usted</b></td><td>pan/pani</td><td><b>ustedes</b></td><td>państwo</td></tr>
+</table></div>
+<div class="tip"><i>-os</i> = sami mężczyźni albo grupa mieszana, <i>-as</i> = same kobiety. <i>Usted</i> odmienia się jak „on/ona”, tak jak po polsku „pan <b>jest</b>”. Zaimek zwykle się pomija: <i>Soy de Polonia</i>.</div></section>
+
+<section data-l="2"><h3>Ja i on/ona<span class="tag">lekcja 2</span></h3><div class="scroll"><table>
+<tr><th></th><th>yo (ja)</th><th>él / ella (on / ona)</th></tr>
+<tr><td>być (ser)</td><td><b>soy</b></td><td><b>es</b></td></tr>
+<tr><td>mieszkać (vivir)</td><td><b>vivo</b></td><td><b>vive</b></td></tr>
+<tr><td>mieć (tener)</td><td><b>tengo</b></td><td><b>tiene</b></td></tr>
+</table></div>
+<div class="tip"><i>Soy de Polonia. Ella es de Polonia. Vivo en Varsovia. Él vive en Varsovia. Tengo 22 años. Ella tiene 8 años.</i></div></section>
+
+<section data-l="2 3"><h3>Pytania o osobę<span class="tag">lekcja 2–3</span></h3><div class="scroll"><table>
+<tr><th>do „ty”</th><th>do „on/ona/pan”</th></tr>
+<tr><td>¿Cómo te llamas?</td><td>¿Cómo se llama?</td></tr>
+<tr><td>¿Cuántos años tienes?</td><td>¿Cuántos años tiene?</td></tr>
+<tr><td>¿Dónde vives?</td><td>¿Dónde vive?</td></tr>
+<tr><td>¿De dónde eres?</td><td>¿De dónde es?</td></tr>
+<tr><td>¿A qué te dedicas?</td><td>¿A qué se dedica?</td></tr>
+</table></div>
+<div class="tip">Do „ty” czasownik kończy się na <b>-s</b>. Nigdy <s>¿De dónde es tú?</s>, tylko <b>¿De dónde eres?</b></div></section>
+
+<section data-l="2 3"><h3>Liczby i daty<span class="tag">lekcja 2–3</span></h3>
 <p class="small" style="margin:0 0 8px">0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez · 14 catorce · 21 veintiuno (veintiún años) · 22 veintidós · 100 cien · 800 ochocientos</p>
 <p style="margin:0">Data: <b>6 de agosto</b>, <b>25 de enero</b>, <b>uno de diciembre</b>.<br>Od–do: <b>desde el 9 hasta el 14 de enero</b>.</p>
 <div class="tip">¿Cuándo es tu cumpleaños? → Mi cumpleaños es el 6 de agosto.</div></section>
+
+<section data-l="3"><h3>SER (być) i TENER (mieć)<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
+<tr><th></th><th>ser</th><th>tener</th></tr>
+<tr><td>yo</td><td><b>soy</b></td><td><b>tengo</b></td></tr>
+<tr><td>tú</td><td><b>eres</b></td><td><b>tienes</b></td></tr>
+<tr><td>él/ella/usted</td><td><b>es</b></td><td><b>tiene</b></td></tr>
+<tr><td>nosotros</td><td><b>somos</b></td><td><b>tenemos</b></td></tr>
+<tr><td>vosotros</td><td><b>sois</b></td><td><b>tenéis</b></td></tr>
+<tr><td>ellos/ustedes</td><td><b>son</b></td><td><b>tienen</b></td></tr>
+</table></div>
+<div class="tip">Rymowanka: <b>soy – eres – es, somos – sois – son</b>. Wiek podajesz przez <i>tener</i>: <i>Tengo 22 años</i>. Zmęczenie przez <i>estar</i>: <i>Estoy cansado</i>.</div></section>
+
+<section data-l="3"><h3>LLAMARSE (nazywać się)<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
+<tr><td>yo</td><td><b>me llamo</b></td></tr>
+<tr><td>tú</td><td><b>te llamas</b></td></tr>
+<tr><td>él/ella/usted</td><td><b>se llama</b></td></tr>
+<tr><td>nosotros</td><td><b>nos llamamos</b></td></tr>
+<tr><td>vosotros</td><td><b>os llamáis</b></td></tr>
+<tr><td>ellos/ustedes</td><td><b>se llaman</b></td></tr>
+</table></div>
+<div class="tip">Skojarzenie: <i>llamas</i> to „lamy”. <i>¿Cómo te llamas?</i> = „Jak cię lama woła?”</div></section>
+
+<section data-l="3"><h3>Rodzajniki<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
+<tr><th></th><th>męski l.p.</th><th>męski l.m.</th><th>żeński l.p.</th><th>żeński l.m.</th></tr>
+<tr><td>określony („ten”)</td><td><b>el</b></td><td><b>los</b></td><td><b>la</b></td><td><b>las</b></td></tr>
+<tr><td>nieokreślony („jakiś”)</td><td><b>un</b></td><td><b>unos</b></td><td><b>una</b></td><td><b>unas</b></td></tr>
+</table></div>
+<div class="tip"><b>el/la</b>: coś znanego lub konkretnego (<i>el perro</i> = ten pies). <b>un/una</b>: coś nowego, jedno z wielu (<i>un perro</i> = jakiś pies).</div></section>
+
+<section data-l="3"><h3>Rodzaj żeński i liczba mnoga<span class="tag">lekcja 3</span></h3>
+<p style="margin:0 0 6px"><b>Rodzaj żeński:</b> -o → -a, a po spółgłosce dodajesz -a.</p>
+<p class="small" style="margin:0 0 10px">el gato → la gata · el chico → la chica · el cocinero → la cocinera · el profesor → la profesora · español → española</p>
+<p style="margin:0 0 6px"><b>Liczba mnoga:</b> po samogłosce dodajesz <b>-s</b>, po spółgłosce <b>-es</b>.</p>
+<p class="small" style="margin:0">el libro → los libros · la casa → las casas · la flor → las flores · la mujer → las mujeres</p>
+<div class="tip">Narodowości: polaco/polaca, español/española, inglés/inglesa, francés/francesa, portugués/portuguesa. Zawód podajesz bez „un”: <i>Soy médico</i>.</div></section>
+
+<section data-l="3"><h3>Czasowniki regularne<span class="tag">lekcja 3</span></h3><div class="scroll"><table>
+<tr><th></th><th>trabajar</th><th>comer</th><th>vivir</th></tr>
+<tr><td>yo</td><td>trabaj<b>o</b></td><td>com<b>o</b></td><td>viv<b>o</b></td></tr>
+<tr><td>tú</td><td>trabaj<b>as</b></td><td>com<b>es</b></td><td>viv<b>es</b></td></tr>
+<tr><td>él/ella/usted</td><td>trabaj<b>a</b></td><td>com<b>e</b></td><td>viv<b>e</b></td></tr>
+<tr><td>nosotros</td><td>trabaj<b>amos</b></td><td>com<b>emos</b></td><td>viv<b>imos</b></td></tr>
+<tr><td>vosotros</td><td>trabaj<b>áis</b></td><td>com<b>éis</b></td><td>viv<b>ís</b></td></tr>
+<tr><td>ellos/ustedes</td><td>trabaj<b>an</b></td><td>com<b>en</b></td><td>viv<b>en</b></td></tr>
+</table></div></section>
 </div>
 </div></div>
 </main>
 
 <script>
 {
+/* [hiszpański, polski, lekcja, notatka?] — lekcja: 1 = 24.11, 2 = 01.12, 3 = 08.12 (każda razem z pracą domową) */
 const D = {
 "Powitania i zwroty":[
-["hola","cześć"],["adiós","do widzenia"],["hasta luego","na razie, do zobaczenia"],["gracias","dziękuję"],["muchas gracias","bardzo dziękuję"],
-["¿Qué tal?","Co słychać? / Jak tam?"],["¿Cómo estás?","Jak się masz?"],["Estoy muy bien","Mam się bardzo dobrze"],["No muy bien","Niezbyt dobrze"],
-["Muy mal","Bardzo źle"],["¿Y tú?","A ty?"],["Mucho gusto","Miło mi (cię poznać)"],["muy bien","bardzo dobrze"],["perfecto","perfekcyjnie, idealnie"],
-["genial","genialnie"],["excelente","świetnie, super"],["impresionante","niezwykłe, imponujące"],["maravilloso","cudowny, wspaniały"],
-["Yo también","Ja też"],["claro","jasne"],["vale","okej, dobrze"],["Te quiero","Kocham cię"]],
+["hola","cześć",1],["adiós","do widzenia",1],["hasta luego","na razie, do zobaczenia",1],["gracias","dziękuję",1],["muchas gracias","bardzo dziękuję",1],
+["¿Qué tal?","Co słychać? / Jak tam?",1],["¿Cómo estás?","Jak się masz?",1],["Estoy muy bien","Mam się bardzo dobrze",1],["No muy bien","Niezbyt dobrze",1],
+["Muy mal","Bardzo źle",1],["¿Y tú?","A ty?",1],["Mucho gusto","Miło mi (cię poznać)",1],["muy bien","bardzo dobrze",1],["perfecto","perfekcyjnie, idealnie",1],
+["genial","genialnie",2],["excelente","świetnie, super",2],["impresionante","niezwykłe, imponujące",3],["maravilloso","cudowny, wspaniały",3],
+["Yo también","Ja też",2],["claro","jasne",3],["vale","okej, dobrze",3],["Te quiero","Kocham cię",1]],
 "Na lekcji":[
-["¿Qué significa…?","Co oznacza…?"],["Significa…","Oznacza…"],["Esta palabra significa…","To słowo oznacza…"],["¿Cómo se dice…?","Jak się mówi…?"],
-["En español se dice…","Po hiszpańsku mówi się…"],["Tengo una pregunta","Mam pytanie"],["No tenemos preguntas","Nie mamy pytań"],["el repaso","powtórka"],
-["fácil","łatwe"],["difícil","trudne"],["así así","tak sobie"],["un poco difícil","trochę trudne"],["muy difícil","bardzo trudne"],["un poco","trochę"],["pero","ale"]],
+["¿Qué significa…?","Co oznacza…?",2],["Significa…","Oznacza…",2],["Esta palabra significa…","To słowo oznacza…",2],["¿Cómo se dice…?","Jak się mówi…?",2],
+["En español se dice…","Po hiszpańsku mówi się…",2],["Tengo una pregunta","Mam pytanie",2],["No tenemos preguntas","Nie mamy pytań",2],["el repaso","powtórka",2],
+["fácil","łatwe",1],["difícil","trudne",1],["así así","tak sobie",1],["un poco difícil","trochę trudne",1],["muy difícil","bardzo trudne",1],["un poco","trochę",3],["pero","ale",2]],
 "Pytania o osobę":[
-["¿Cómo te llamas?","Jak się nazywasz? / Jak masz na imię?"],["Me llamo…","Nazywam się… / Mam na imię…"],["¿Cuántos años tienes?","Ile masz lat?"],
-["Tengo 22 años","Mam 22 lata"],["¿Dónde vives?","Gdzie mieszkasz?"],["Vivo en Varsovia","Mieszkam w Warszawie"],["¿De dónde eres?","Skąd jesteś?"],
-["Soy de Polonia","Jestem z Polski"],["Soy polaco","Jestem Polakiem"],["¿A qué te dedicas?","Czym się zajmujesz?"],
-["¿Cuál es tu número de teléfono?","Jaki jest twój numer telefonu?"],["¿Cómo se llama?","Jak on/ona się nazywa?"],["¿De dónde es?","Skąd on/ona jest?"],
-["¿De qué nacionalidad es?","Jakiej jest narodowości?"],["¿A qué se dedica?","Czym on/ona się zajmuje?"],["¿Cuándo es tu cumpleaños?","Kiedy są twoje urodziny?"],
-["mi amigo / mi amiga","mój kolega / moja koleżanka"],["estar cansado","być zmęczonym"],["Estoy muy cansado","Jestem bardzo zmęczony"],["joven","młody"],["la capital","stolica"],["trabajar","pracować"]],
+["¿Cómo te llamas?","Jak się nazywasz? / Jak masz na imię?",2],["Me llamo…","Nazywam się… / Mam na imię…",1],["¿Cuántos años tienes?","Ile masz lat?",2],
+["Tengo 22 años","Mam 22 lata",2],["¿Dónde vives?","Gdzie mieszkasz?",2],["Vivo en Varsovia","Mieszkam w Warszawie",2],["¿De dónde eres?","Skąd jesteś?",2],
+["Soy de Polonia","Jestem z Polski",2],["Soy polaco","Jestem Polakiem",2],["¿A qué te dedicas?","Czym się zajmujesz?",2],
+["¿Cuál es tu número de teléfono?","Jaki jest twój numer telefonu?",2],["yo soy / él es","ja jestem / on jest",2],["yo vivo / él vive","ja mieszkam / on mieszka",2],["yo tengo / él tiene","ja mam / on ma",2],
+["¿Cómo se llama?","Jak on/ona się nazywa?",3],["¿De dónde es?","Skąd on/ona jest?",3],
+["¿De qué nacionalidad es?","Jakiej jest narodowości?",3],["¿A qué se dedica?","Czym on/ona się zajmuje?",3],["¿Cuándo es tu cumpleaños?","Kiedy są twoje urodziny?",3],
+["mi amigo / mi amiga","mój kolega / moja koleżanka",3],["estar cansado","być zmęczonym",3],["Estoy muy cansado","Jestem bardzo zmęczony",3],["joven","młody",2],["la capital","stolica",2],["trabajar","pracować",2]],
 "Zawody":[
-["el informático","informatyk"],["el estudiante","student, uczeń"],["el profesor / la profesora","nauczyciel / nauczycielka"],["el médico","lekarz"],
-["el bombero","strażak"],["el músico","muzyk"],["el / la cantante","piosenkarz / piosenkarka"],["el pintor","malarz"],["el político","polityk"],
-["el / la futbolista","piłkarz / piłkarka"],["el escritor / la escritora","pisarz / pisarka"],["el actor","aktor"],["el ingeniero","inżynier"],["el veterinario","weterynarz"],["el cocinero / la cocinera","kucharz / kucharka"]],
+["el informático","informatyk",2],["el estudiante","student, uczeń",2],["el profesor / la profesora","nauczyciel / nauczycielka",2],["el médico","lekarz",3],
+["el bombero","strażak",2],["el músico","muzyk",2],["el / la cantante","piosenkarz / piosenkarka",3],["el pintor","malarz",3],["el político","polityk",3],
+["el / la futbolista","piłkarz / piłkarka",3],["el escritor / la escritora","pisarz / pisarka",3],["el actor","aktor",3],["el ingeniero","inżynier",1],["el veterinario","weterynarz",2],["el cocinero / la cocinera","kucharz / kucharka",3]],
 "Kraje i narodowości":[
-["Polonia – polaco / polaca","Polska – Polak / Polka"],["España – español / española","Hiszpania – Hiszpan / Hiszpanka"],["Colombia – colombiano","Kolumbia – Kolumbijczyk"],
-["Francia – francés / francesa","Francja – Francuz / Francuzka"],["Inglaterra – inglés / inglesa","Anglia – Anglik / Angielka"],["Italia – italiano","Włochy – Włoch"],
-["México – mexicano","Meksyk – Meksykanin"],["Portugal – portugués","Portugalia – Portugalczyk"],["Perú – peruano","Peru – Peruwiańczyk"],["Varsovia","Warszawa"]],
+["Polonia – polaco / polaca","Polska – Polak / Polka",2],["España – español / española","Hiszpania – Hiszpan / Hiszpanka",2],["Perú – peruano","Peru – Peruwiańczyk",2],
+["México – mexicano","Meksyk – Meksykanin",2],["Rumanía","Rumunia",2],["Varsovia","Warszawa",2],["Colombia – colombiano","Kolumbia – Kolumbijczyk",3],
+["Francia – francés / francesa","Francja – Francuz / Francuzka",3],["Inglaterra – inglés / inglesa","Anglia – Anglik / Angielka",3],["Italia – italiano","Włochy – Włoch",3],
+["Portugal – portugués","Portugalia – Portugalczyk",3],["Argentina – argentino","Argentyna – Argentyńczyk",3]],
 "Liczby i daty":[
-["cero","0"],["uno","1"],["dos","2"],["tres","3"],["cuatro","4"],["cinco","5"],["seis","6"],["siete","7"],["ocho","8"],["nueve","9"],["diez","10"],
-["catorce","14"],["veintiuno","21","przed rzeczownikiem męskim: veintiún años"],["veintidós","22"],["cien","100"],["ochocientos","800"],
-["enero","styczeń"],["agosto","sierpień"],["diciembre","grudzień"],["uno de diciembre","1 grudnia"],["en enero","w styczniu"],
-["desde… hasta…","od… do…"],["cuando","kiedy"],["pronto","niedługo, wkrótce"],["los días","dni"]],
+["cero","0",2],["uno","1",2],["dos","2",2],["tres","3",2],["cuatro","4",2],["cinco","5",2],["seis","6",2],["siete","7",2],["ocho","8",2],["nueve","9",2],["diez","10",2],
+["catorce","14",2],["veintiuno","21",2,"przed rzeczownikiem męskim: veintiún años"],["veintidós","22",2],["cien","100",2],["ochocientos","800",2],
+["enero","styczeń",3],["agosto","sierpień",3],["diciembre","grudzień",3],["uno de diciembre","1 grudnia",3],["en enero","w styczniu",3],
+["desde… hasta…","od… do…",3],["cuando","kiedy",3],["pronto","niedługo, wkrótce",3],["los días","dni",3]],
 "Czas wolny i podróże":[
-["la fiesta","impreza, przyjęcie"],["practicar español","ćwiczyć hiszpański"],["viajar","podróżować"],["viajar en coche","podróżować samochodem"],
-["hacer turismo","zwiedzać","w notatkach: „turistear” (potoczne)"],["celebrar","świętować"],["bailar","tańczyć"],["el baile","taniec"],["comer","jeść"],["los mariscos","owoce morza"],
-["el parque","park"],["la calle","ulica"],["el hotel","hotel"],["el hospital","szpital"],["la oficina","biuro"],["el baño","łazienka"],["los servicios","toalety"]],
+["la fiesta","impreza, przyjęcie",3],["practicar español","ćwiczyć hiszpański",3],["viajar","podróżować",3],["viajar en coche","podróżować samochodem",3],
+["hacer turismo","zwiedzać",3,"w notatkach: „turistear” (potoczne)"],["celebrar","świętować",3],["bailar","tańczyć",3],["el baile","taniec",1],["comer","jeść",3],["los mariscos","owoce morza",3],
+["el parque","park",1],["la calle","ulica",1],["el hotel","hotel",1],["el hospital","szpital",1],["la oficina","biuro",1],["el baño","łazienka",1],["los servicios","toalety",1]],
 "Rzeczowniki i słówka z wymowy":[
-["el perro / la perra","pies / suka"],["el gato / la gata","kot / kotka"],["el chico / la chica","chłopak / dziewczyna"],["el libro","książka"],["la casa","dom"],
-["la mujer","kobieta; żona"],["el hombre","mężczyzna"],["el niño","chłopiec, dziecko"],["el oso","niedźwiedź"],["la flor","kwiat"],["la isla","wyspa"],
-["la costa","wybrzeże"],["el palacio","pałac"],["el chocolate","czekolada"],["grande","duży"],["inteligente","inteligentny"],["la guitarra","gitara"],
-["el gusano","robak"],["el gemelo","bliźniak"],["la vergüenza","wstyd"],["el flamenco","flamenco (taniec)"],["el jalapeño","papryczka jalapeño"],["el alcohol","alkohol"]],
+["el niño","chłopiec, dziecko",1],["la costa","wybrzeże",1],["el palacio","pałac",1],["el chocolate","czekolada",1],["grande","duży",1],["la guitarra","gitara",1],
+["el gusano","robak",1],["el gemelo","bliźniak",1],["la vergüenza","wstyd",1],["el flamenco","flamenco (taniec)",1],["el jalapeño","papryczka jalapeño",1],["el alcohol","alkohol",1],
+["el perro / la perra","pies / suka",3],["el gato / la gata","kot / kotka",3],["el chico / la chica","chłopak / dziewczyna",3],["el libro / los libros","książka / książki",3],["la casa / las casas","dom / domy",3],
+["la mujer / las mujeres","kobieta / kobiety",3],["el hombre / los hombres","mężczyzna / mężczyźni",3],["el oso","niedźwiedź",3],["la flor / las flores","kwiat / kwiaty",3],["la isla","wyspa",3],
+["un perro / unos perros","jakiś pies / jakieś psy",3],["el perro / los perros","ten pies / te psy",3],["una oficina / unas oficinas","jakieś biuro / jakieś biura",3],["inteligente","inteligentny",3]],
+"Rodzina i szkoła":[
+["mi mujer","moja żona",3],["los hijos","dzieci (synowie i córki)",3],["Tenemos dos hijos","Mamy dwoje dzieci",3],["el instituto","liceum",3],["la universidad","uniwersytet",3],
+["estudiar","uczyć się, studiować",3],["Trabajo en un hospital","Pracuję w szpitalu",3],["sevillano","z Sewilli",3],["catalán / catalana","Katalończyk / Katalonka",3],
+["Los dos son estudiantes","Oboje są studentami",3],["¿Cuántos hijos tienen?","Ile mają dzieci?",3],["¿Qué hacen los hijos?","Co robią dzieci?",3]],
 "Zdania z zadań":[
-["Soy de Polonia.","Jestem z Polski."],["Ella es de Polonia.","Ona jest z Polski."],["Vivo en Varsovia.","Mieszkam w Warszawie."],["Él vive en Varsovia.","On mieszka w Warszawie."],
-["Tengo veintidós años.","Mam 22 lata."],["Ella tiene ocho años. Él tiene siete años.","Ona ma 8 lat. On ma 7 lat."],["¿Eres de España?","Jesteś z Hiszpanii?"],
-["No, soy de Inglaterra.","Nie, jestem z Anglii."],["¿Eres profesora?","Jesteś nauczycielką?"],["No. Soy estudiante. Carmen es profesora.","Nie. Jestem studentką. Carmen jest nauczycielką."],
-["Carmen es española y es de Madrid.","Carmen jest Hiszpanką i jest z Madrytu."],["Él no es español. Es argentino.","On nie jest Hiszpanem. Jest Argentyńczykiem."],
-["Son muy inteligentes.","Oni są bardzo inteligentni."],["Es fácil.","To jest łatwe."],["Mi amiga es de Varsovia.","Moja przyjaciółka jest z Warszawy."],["Madrid es muy grande.","Madryt jest bardzo duży."],
-["Él es Cristiano Ronaldo. Es de Portugal. Es futbolista.","To Cristiano Ronaldo. Jest z Portugalii. Jest piłkarzem."],
-["Ella se llama Shakira. Es colombiana. Es cantante.","Ona nazywa się Shakira. Jest Kolumbijką. Jest piosenkarką."]]
+["¡Hola! ¿Qué tal?","Cześć! Co słychać?",1],["Muy bien, gracias. ¿Y tú?","Bardzo dobrze, dziękuję. A ty?",1],["No muy bien. Adiós.","Niezbyt dobrze. Do widzenia.",1],
+["Soy de Polonia.","Jestem z Polski.",2],["Ella es de Polonia.","Ona jest z Polski.",2],["Vivo en Varsovia.","Mieszkam w Warszawie.",2],["Él vive en Varsovia.","On mieszka w Warszawie.",2],
+["Tengo veintidós años.","Mam 22 lata.",2],["Ella tiene ocho años. Él tiene siete años.","Ona ma 8 lat. On ma 7 lat.",2],
+["Es bombero desde el año 1490.","Jest strażakiem od 1490 roku.",2],["Trabaja con animales y tiene 350 años.","Pracuje ze zwierzętami i ma 350 lat.",2],
+["¿Eres de España?","Jesteś z Hiszpanii?",3],["No, soy de Inglaterra.","Nie, jestem z Anglii.",3],["¿Eres profesora?","Jesteś nauczycielką?",3],
+["No. Soy estudiante. Carmen es profesora.","Nie. Jestem studentką. Carmen jest nauczycielką.",3],["Carmen es española y es de Madrid.","Carmen jest Hiszpanką i jest z Madrytu.",3],
+["Él no es español. Es argentino.","On nie jest Hiszpanem. Jest Argentyńczykiem.",3],["Son muy inteligentes.","Oni są bardzo inteligentni.",3],["Es fácil.","To jest łatwe.",3],
+["Mi amiga es de Varsovia.","Moja przyjaciółka jest z Warszawy.",3],["Madrid es muy grande.","Madryt jest bardzo duży.",3],
+["Él es Cristiano Ronaldo. Es de Portugal. Es futbolista.","To Cristiano Ronaldo. Jest z Portugalii. Jest piłkarzem.",3],
+["Ella se llama Shakira. Es colombiana. Es cantante.","Ona nazywa się Shakira. Jest Kolumbijką. Jest piosenkarką.",3],
+["Soy médico. Trabajo en un hospital.","Jestem lekarzem. Pracuję w szpitalu.",3]]
 };
+const LES=[["all","Wszystko"],["1","Lekcja 1 · 24.11"],["2","Lekcja 2 · 01.12"],["3","Lekcja 3 · 08.12"]];
+const LINFO={all:"Cały materiał ze wszystkich lekcji i prac domowych naraz.",
+"1":"24.11: wymowa, pierwsze słówka, powitania i pożegnania. Praca domowa: tłumaczenie zwrotów i krótki dialog.",
+"2":"01.12: przedstawianie się, liczby, zawody, „ja jestem / on jest”. Praca domowa: zaimki, tłumaczenie zdań, pytania o osobę.",
+"3":"08.12: daty, czas wolny, rodzajniki, rodzaj żeński, liczba mnoga, narodowości, zawody. Praca domowa: zdania, tekst o Manolo, odmiana ser, tener, llamarse, trabajar, comer, vivir."};
 const P = ["yo","tú","él / ella / usted","nosotros","vosotros","ellos / ustedes"];
 const V = {
 "ser – być":["soy","eres","es","somos","sois","son"],
 "tener – mieć":["tengo","tienes","tiene","tenemos","tenéis","tienen"],
+"vivir – mieszkać":["vivo","vives","vive","vivimos","vivís","viven"],
 "llamarse – nazywać się":["me llamo","te llamas","se llama","nos llamamos","os llamáis","se llaman"],
 "trabajar – pracować":["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],
-"comer – jeść":["como","comes","come","comemos","coméis","comen"],
-"vivir – mieszkać":["vivo","vives","vive","vivimos","vivís","viven"]
+"comer – jeść":["como","comes","come","comemos","coméis","comen"]
 };
-const ALL = []; Object.entries(D).forEach(([c,a])=>a.forEach((x,i)=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],n:x[2]||""})));
+/* które czasowniki i osoby były na danej lekcji */
+const VL={"1":[],"2":[["ser – być",[0,2]],["tener – mieć",[0,2]],["vivir – mieszkać",[0,2]]]};
+VL["3"]=VL.all=Object.keys(V).map(v=>[v,[0,1,2,3,4,5]]);
+const ALL = []; Object.entries(D).forEach(([c,a])=>a.forEach(x=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],l:String(x[2]),n:x[3]||""})));
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let les=store.get("es_les","all"); if(!LINFO[les])les="all";
+const inLes=x=>les==="all"||x.l===les;
+const lesName=()=>LES.find(x=>x[0]===les)[1];
+const catsFor=()=>["Wszystkie",...Object.keys(D).filter(c=>ALL.some(x=>x.c===c&&inLes(x)))];
 
 /* tabs */
 const tabs=[...document.querySelectorAll("nav button")];
 function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));["fiszki","quiz","odmiana","sciaga"].forEach(x=>$("#t-"+x).classList.toggle("hidden",x!==t));store.set("es_tab",t)}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
+/* lesson picker */
+function renderLes(){
+ $("#les").innerHTML=LES.map(([k,n])=>`<button aria-pressed="${k===les}" data-k="${k}">${n}</button>`).join("");
+ document.querySelectorAll("#les button").forEach(b=>b.onclick=()=>{les=b.dataset.k;store.set("es_les",les);applyLes()});
+ $("#lesInfo").textContent=LINFO[les];
+}
+function applyLes(){
+ renderLes();
+ if(!catsFor().includes(cat))cat="Wszystkie";
+ renderCats();build();
+ $("#qCat").innerHTML=catsFor().map(c=>`<option>${esc(c)}</option>`).join("");mkQuiz();
+ const vs=VL[les];$("#vSel").innerHTML=(vs.length?vs:VL.all).map(([v])=>`<option>${esc(v)}</option>`).join("");
+ $("#vNote").textContent=vs.length?(les==="2"?"Na lekcji 2 były tylko formy „ja” i „on/ona” (soy/es, vivo/vive, tengo/tiene). Pełna odmiana jest na lekcji 3, ale możesz ją ćwiczyć już teraz.":""):"Na lekcji 1 nie było odmiany czasowników. Poniżej masz wszystkie czasowniki z kolejnych lekcji.";
+ $("#vNote").classList.toggle("hidden",!$("#vNote").textContent);drawV();
+ document.querySelectorAll(".sheet section").forEach(s=>s.classList.toggle("hidden",les!=="all"&&!s.dataset.l.split(" ").includes(les)));
+}
+
 /* flashcards */
 let known=store.get("es_known",{}), cat=store.get("es_cat","Wszystkie"), dir=store.get("es_dir","es"), deck=[], cur=null, flipped=false;
-const cats=["Wszystkie",...Object.keys(D)];
-function pool(){return ALL.filter(x=>cat==="Wszystkie"||x.c===cat)}
-function renderCats(){$("#cats").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+function pool(){return ALL.filter(x=>inLes(x)&&(cat==="Wszystkie"||x.c===cat))}
+function renderCats(){$("#cats").innerHTML=catsFor().map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
  document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;store.set("es_cat",cat);renderCats();build()})}
 function build(){deck=shuffle(pool().filter(x=>!known[x.id]));next()}
 function next(){cur=deck.shift()||null;flipped=false;draw()}
 function draw(){
  const p=pool(),k=p.filter(x=>known[x.id]).length,pct=p.length?Math.round(k/p.length*100):0;
  $("#pBig").textContent=pct+"%";$("#pBar").style.width=pct+"%";
- $("#pTxt").textContent=`Umiesz ${k} z ${p.length} kart w dziale „${cat}”. W tej rundzie zostało: ${cur?deck.length+1:0}.`;
+ $("#pTxt").textContent=`${lesName()}, dział „${cat}”: umiesz ${k} z ${p.length} kart. W tej rundzie zostało: ${cur?deck.length+1:0}.`;
  $("#bDir").textContent=dir==="es"?"Kierunek: hiszpański → polski":"Kierunek: polski → hiszpański";
  const on=!!cur;$("#bNo").disabled=!on;$("#bYes").disabled=!on;
- if(!cur){$("#cCat").textContent="";$("#cSide").textContent="";$("#cFront").textContent="¡Muy bien!";$("#cBack").textContent=k===p.length?"Umiesz cały dział. Wyzeruj postęp albo wybierz inny dział.":"Runda skończona.";$("#cBack").classList.remove("hidden");$("#cNote").classList.add("hidden");$("#cHint").textContent="";return}
- $("#cCat").textContent=cur.c;$("#cSide").textContent=dir==="es"?"ES":"PL";
+ if(!cur){$("#cCat").textContent="";$("#cSide").textContent="";$("#cFront").textContent="¡Muy bien!";$("#cBack").textContent=k===p.length?"Umiesz wszystko z tego zakresu. Wyzeruj postęp albo wybierz inną lekcję.":"Runda skończona.";$("#cBack").classList.remove("hidden");$("#cNote").classList.add("hidden");$("#cHint").textContent="";return}
+ $("#cCat").textContent=`Lekcja ${cur.l} · ${cur.c}`;$("#cSide").textContent=dir==="es"?"ES":"PL";
  $("#cFront").textContent=dir==="es"?cur.es:cur.pl;$("#cBack").textContent=dir==="es"?cur.pl:cur.es;
  $("#cNote").textContent=cur.n;$("#cBack").classList.toggle("hidden",!flipped);$("#cNote").classList.toggle("hidden",!flipped||!cur.n);
  $("#cHint").innerHTML=flipped?"Oceń się poniżej":"Kliknij albo naciśnij <kbd>spacja</kbd>, żeby zobaczyć odpowiedź";
@@ -359,35 +443,36 @@ const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
 function check(input,answer){
  const alts=answer.split(/\s\/\s|\s–\s/).map(norm).concat([norm(answer)]);const n=norm(input);
  if(alts.includes(n))return 2; if(alts.map(strip).includes(strip(n)))return 1; return 0}
-$("#qCat").innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join("");
 let Q=[],qi=0,score=0,answered=false,miss=[];
 function mkQuiz(){
- const c=$("#qCat").value,n=+$("#qLen").value,src=ALL.filter(x=>c==="Wszystkie"||x.c===c);
- Q=[];for(let i=0;i<n;i++){const r=Math.random(),x=src[Math.floor(Math.random()*src.length)];
-  if(c==="Wszystkie"&&r<.2){const v=Object.keys(V)[Math.floor(Math.random()*6)],p=Math.floor(Math.random()*6);Q.push({t:"conj",v,p});continue}
+ const c=$("#qCat").value||"Wszystkie",n=+$("#qLen").value,src=ALL.filter(x=>inLes(x)&&(c==="Wszystkie"||x.c===c)),vp=VL[les];
+ Q=[];if(!src.length){drawQ();return}
+ for(let i=0;i<n;i++){const r=Math.random(),x=src[Math.floor(Math.random()*src.length)];
+  if(c==="Wszystkie"&&vp.length&&r<.2){const [v,ps]=vp[Math.floor(Math.random()*vp.length)];Q.push({t:"conj",v,p:ps[Math.floor(Math.random()*ps.length)]});continue}
   Q.push({t:r<.55?"mc":"type",x})}
  qi=0;score=0;miss=[];drawQ()}
 function drawQ(){
- answered=false;$("#qScore").textContent=`${score} / ${qi}`;$("#qProg").textContent=Q.length?`Pytanie ${Math.min(qi+1,Q.length)} z ${Q.length}`:"";
+ answered=false;$("#qScore").textContent=`${score} / ${qi}`;$("#qProg").textContent=Q.length?`${lesName()} · pytanie ${Math.min(qi+1,Q.length)} z ${Q.length}`:"";
  $("#qNext").textContent="Dalej";
- if(qi>=Q.length){const pct=Math.round(score/Q.length*100);
-  $("#qBox").innerHTML=`<div class="small">Koniec quizu</div><div class="prompt">${pct>=80?"¡Excelente!":pct>=50?"¡Muy bien!":"Así así, ćwicz dalej"}: ${score} / ${Q.length}</div>`+
+ if(qi>=Q.length){const pct=Q.length?Math.round(score/Q.length*100):0;
+  $("#qBox").innerHTML=`<div class="small">Koniec quizu · ${esc(lesName())}</div><div class="prompt">${pct>=80?"¡Excelente!":pct>=50?"¡Muy bien!":"Así así, ćwicz dalej"}: ${score} / ${Q.length}</div>`+
   (miss.length?`<p>Do powtórki:</p><ul class="mistakes">${miss.map(m=>`<li><b>${esc(m[0])}</b> → ${esc(m[1])}</li>`).join("")}</ul>`:"<p>Bez błędów!</p>");
   $("#qNext").textContent="Jeszcze raz";return}
  const q=Q[qi];
  if(q.t==="mc"){const toPl=Math.random()<.6,ask=toPl?q.x.es:q.x.pl,ans=toPl?q.x.pl:q.x.es;
-  const others=shuffle(ALL.filter(y=>y.id!==q.x.id&&(y.c===q.x.c||Math.random()<.15))).slice(0,3).map(y=>toPl?y.pl:y.es);
+  const pick=ALL.filter(y=>y.id!==q.x.id&&(toPl?y.pl:y.es)!==ans),same=shuffle(pick.filter(y=>y.c===q.x.c&&inLes(y))),rest=shuffle(pick.filter(y=>y.c!==q.x.c));
+  const others=[...new Set([...same,...rest].map(y=>toPl?y.pl:y.es))].slice(0,3);
   const opts=shuffle([ans,...others]);q.ans=ans;q.ask=ask;
-  $("#qBox").innerHTML=`<div class="small">Wybierz tłumaczenie · ${esc(q.x.c)}</div><div class="prompt">${esc(ask)}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="qFb"></div>`;
-  document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.o===ans;
-   document.querySelectorAll(".opts button").forEach(z=>{if(z.dataset.o===ans)z.classList.add("right")});if(!ok){b.classList.add("wrong");miss.push([ask,ans])}else score++;
+  $("#qBox").innerHTML=`<div class="small">Wybierz tłumaczenie · lekcja ${q.x.l} · ${esc(q.x.c)}</div><div class="prompt">${esc(ask)}</div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="qFb"></div>`;
+  document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=opts[+b.dataset.i]===ans;
+   document.querySelectorAll(".opts button").forEach(z=>{if(opts[+z.dataset.i]===ans)z.classList.add("right")});if(!ok){b.classList.add("wrong");miss.push([ask,ans])}else score++;
    $("#qFb").textContent=ok?"Dobrze!":"Poprawna odpowiedź jest zaznaczona na zielono.";$("#qFb").className="fb "+(ok?"good":"no");$("#qScore").textContent=`${score} / ${qi+1}`})}
  else{let ask,ans,label;
   if(q.t==="conj"){ask=`${P[q.p]} + ${q.v.split(" – ")[0]}`;ans=V[q.v][q.p];label="Odmień czasownik"}
-  else{ask=q.x.pl;ans=q.x.es;label="Napisz po hiszpańsku · "+q.x.c}
+  else{ask=q.x.pl;ans=q.x.es;label=`Napisz po hiszpańsku · lekcja ${q.x.l} · ${q.x.c}`}
   q.ans=ans;q.ask=ask;
   $("#qBox").innerHTML=`<div class="small">${esc(label)}</div><div class="prompt">${esc(ask)}</div><form id="qF"><input id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wpisz odpowiedź…"><div class="row"><button class="pri" type="submit">Sprawdź</button></div></form><div class="fb" id="qFb"></div>`;
-  $("#qIn").focus();
+  if(!$("#t-quiz").classList.contains("hidden"))$("#qIn").focus();
   $("#qF").onsubmit=e=>{e.preventDefault();if(answered){qi++;drawQ();return}answered=true;const r=check($("#qIn").value,ans);
    if(r)score++;else miss.push([ask,ans]);
    $("#qFb").textContent=r===2?"Dobrze!":r===1?`Dobrze! Pamiętaj o akcentach: ${ans}`:`Poprawnie: ${ans}`;$("#qFb").className="fb "+(r?"good":"no");
@@ -395,9 +480,9 @@ function drawQ(){
 }
 $("#qNext").onclick=()=>{if(qi>=Q.length){mkQuiz();return}if(!answered&&Q[qi]){miss.push([Q[qi].ask,Q[qi].ans])}qi++;drawQ()};
 $("#qStart").onclick=mkQuiz;
+$("#qCat").onchange=mkQuiz;
 
 /* conjugation */
-$("#vSel").innerHTML=Object.keys(V).map(v=>`<option>${esc(v)}</option>`).join("");
 function drawV(){$("#vGrid").innerHTML=P.map((p,i)=>`<label for="v${i}">${p}</label><input id="v${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="mark" id="m${i}"></span>`).join("");$("#vFb").textContent=""}
 $("#vSel").onchange=drawV;
 $("#vCheck").onclick=()=>{const f=V[$("#vSel").value];let g=0;f.forEach((a,i)=>{const r=check($("#v"+i).value,a),m=$("#m"+i);m.textContent=r?"✓":"✗";m.style.color=r?"var(--ok)":"var(--bad)";if(r)g++});
@@ -405,7 +490,7 @@ $("#vCheck").onclick=()=>{const f=V[$("#vSel").value];let g=0;f.forEach((a,i)=>{
 $("#vShow").onclick=()=>{V[$("#vSel").value].forEach((a,i)=>{$("#v"+i).value=a;$("#m"+i).textContent=""})};
 $("#vClear").onclick=drawV;
 
-renderCats();build();mkQuiz();drawV();showTab(store.get("es_tab","fiszki"));
+applyLes();showTab(store.get("es_tab","fiszki"));
 }
 </script>
 </body>
