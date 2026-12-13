@@ -584,7 +584,8 @@ function login(){const m=modal(`<h2>Zaloguj się</h2><p class="mute" style="marg
 <button class="btn pri wide" type="submit">Zaloguj</button></form><p class="mute small" style="margin:14px 0 0">Postęp zapisuje się w tej przeglądarce, osobno dla każdego konta.</p>`);
  $("#lgN").focus();
  $("#lgF").onsubmit=e=>{e.preventDefault();const n=$("#lgN").value.trim().toLowerCase();if(!ACC.includes(n)){$("#lgE").textContent="Nie ma takiego użytkownika.";return}
-  flush();me=n;store.set("hf_me",me);U=load();closeModal();renderTop();toast("Cześć, "+me+"!");if(location.hash==="#panel")route();else location.hash="#panel"}}
+  flush();const G=U,wasGuest=!me;me=n;store.set("hf_me",me);U=load();closeModal();renderTop();
+  if(wasGuest&&Object.keys(G.cards).length&&!Object.keys(U.cards).length){for(const k of ["cards","stars","days","quizzes","match","badges","pron","last"])U[k]=G[k];flush();store.set("hf_u__gosc",null);toast("Cześć, "+me+"! Postęp sprzed logowania jest teraz na Twoim koncie")}else toast("Cześć, "+me+"!");if(location.hash==="#panel")route();else location.hash="#panel"}}
 function logout(){flush();me=null;store.set("hf_me",null);U=load();renderTop();toast("Wylogowano");location.hash="#zestawy"}
 
 /* ---------- router ---------- */
@@ -868,7 +869,7 @@ function conjView(){app.innerHTML=`<div class="page"><h1 class="st">Odmiana czas
  $("#vSay").onclick=()=>{const f=V[$("#vSel").value];say(P.map((p,i)=>p.split(" / ")[0]+" "+f[i]).join(", "))};draw()}
 
 /* ---------- klawiatura ---------- */
-document.addEventListener("keydown",e=>{if($(".modal")){if(e.key==="Escape")closeModal();return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+document.addEventListener("keydown",e=>{if($(".modal")){if(e.key==="Escape")closeModal();return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||(/^(BUTTON|A)$/.test(e.target.tagName)&&e.key==="Enter"))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(!SETS.some(s=>"#"+s.h===location.hash))return;const k=e.key;
  if(cur.mode==="fiszki"&&F){if(k===" "){e.preventDefault();fFlip()}else if(k==="ArrowRight")fAnswer(true);else if(k==="ArrowLeft")fAnswer(false);else if(k==="s"||k==="S"){const x=F.deck[F.i];x&&say(x.es)}else if(k==="f"||k==="F")fs(!$("#fsWrap.fs"));else if(k==="Escape")fs(false)}
  else if(cur.mode==="wymowa"&&W){if(k===" "){e.preventDefault();say(W.p[W.i].es)}else if(k==="ArrowRight")wGo(1);else if(k==="ArrowLeft")wGo(-1)}
