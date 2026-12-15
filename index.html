@@ -6,7 +6,8 @@
 <title>Hiszpański: fiszki i quiz</title>
 <meta name="claude:search" content="Aplikacja do nauki hiszpańskiego w stylu Quizlet: zestawy słówek z kolejnych lekcji, tryby Fiszki, Ucz się, Test, Dopasuj i Wymowa z czytaniem na głos, ściąga z gramatyki i trener odmiany. Proste konta z samą nazwą użytkownika i panel z wykresami postępu, serią dni, kalendarzem nauki i odznakami. Jasny i ciemny motyw, działa na telefonie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>try{var t=JSON.parse(localStorage.getItem("es_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f6f7fb;--panel:#fff;--panel2:#edeff4;--ink:#2e3856;--mute:#586380;--line:#d9dde8;--pri:#4255ff;--prih:#3447e6;--pril:#edefff;--pritx:#4255ff;--yel:#ffcd1f;--ok:#18ae79;--okl:#e2f7ef;--bad:#e0533d;--badl:#fdeae6;--red:#c60b1e;--sh:0 2px 10px rgba(46,56,86,.08);--hm0:#e4e7f0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a092d;--panel:#2e3856;--panel2:#1f2847;--ink:#f6f7fb;--mute:#a8b3cf;--line:#45527a;--pri:#4255ff;--prih:#5a6bff;--pril:#283373;--pritx:#a9b3ff;--ok:#3fd69d;--okl:#173f3a;--bad:#ff8a75;--badl:#4a2833;--sh:0 2px 12px rgba(0,0,0,.35);--hm0:#1f2847}}
@@ -308,6 +309,11 @@ td b{color:var(--pritx)}
 <div id="tUser"></div>
 </div></header>
 <main id="app"><div class="page"><p class="mute">Ładowanie…</p></div></main>
+<script>
+window.__hfErr=function(m){var a=document.getElementById("app");if(!a)return;a.innerHTML='<div class="page"><div class="lq empty"><h2>Coś poszło nie tak</h2><p class="mute">Odśwież stronę. Jeśli to się powtarza, wyślij zrzut tego ekranu.</p><p class="mute small" style="word-break:break-word">'+String(m).replace(/[<>&]/g,"")+'</p><button class="btn pri" onclick="location.reload()">Odśwież</button></div></div>'};
+window.addEventListener("error",function(e){if(!window.__hfOk)window.__hfErr(e.message||"błąd")});
+setTimeout(function(){if(!window.__hfOk)window.__hfErr("Strona nie wystartowała (przekroczony czas)")},8000);
+</script>
 <nav class="bnav" id="bnav"></nav>
 
 <template id="sheetT">
@@ -602,7 +608,8 @@ function route(){const h=location.hash.slice(1)||"zestawy";const st=SETS.find(s=
  $$("#links a,#bnav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(st?"zestawy":h)));
  if(st){if(cur.set!==st.k){cur.set=st.k;cur.cat="Wszystkie"}setView()}else if(h==="panel")panel();else if(h==="sciaga")sheet();else if(h==="odmiana")conjView();else home();
  window.scrollTo(0,0)}
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{try{route()}catch(e){window.__hfErr(e&&e.message||e)}});
+addEventListener("pageshow",e=>{if(e.persisted&&!$("#app").children.length)route()});
 
 /* ---------- pierścień ---------- */
 function ring(v,max,label,size=128){const r=size/2-10,c=2*Math.PI*r,p=Math.min(1,max?v/max:0);
@@ -652,7 +659,7 @@ function terms(){const q=strip(norm($("#tQ")?.value||""));const list=pool().filt
 const empty=el=>{el.innerHTML=`<div class="lq empty"><h2>Brak słówek</h2><p class="mute">Zmień dział albo wyłącz filtr „Tylko oznaczone”.</p></div>`};
 
 /* ---------- tryb: fiszki ---------- */
-function mFiszki(el){const p=pool();if(!p.length)return empty(el);F={deck:U.shuf?shuffle(p):p.slice(),i:0,fl:false,res:{},busy:false};
+function mFiszki(el){const p=pool();if(!p.length)return empty(el);F={full:p.slice(),deck:U.shuf?shuffle(p):p.slice(),i:0,fl:false,res:{},busy:false};
  el.innerHTML=`<div id="fsWrap"><div class="fsb"><span class="mute small" id="fInfo"></span><div class="row0"><button class="ib" id="fMinus" aria-label="Mniejszy tekst">A−</button><button class="ib" id="fPlus" aria-label="Większy tekst">A+</button><button class="btn sm" id="fFs" aria-label="Powiększ na cały ekran">${I.expand}<span class="tx2">Powiększ</span></button><button class="btn sm" id="fX">${I.x}Zamknij</button></div></div>
  <div class="pbar"><i id="fBar"></i></div><div class="fc" id="fc" tabindex="0" role="button" aria-label="Fiszka – dotknij, aby odwrócić"></div>
  <div class="fcbar"><button class="round bad" id="fNo" aria-label="Jeszcze nie umiem">${I.x}</button><button class="ib" id="fPrev" aria-label="Cofnij">${I.undo}</button><b id="fCnt"></b><button class="ib" id="fSpk" aria-label="Odsłuchaj">${I.sound}</button><button class="round ok" id="fYes" aria-label="Umiem">${I.check}</button></div>
@@ -672,7 +679,7 @@ function mFiszki(el){const p=pool();if(!p.length)return empty(el);F={deck:U.shuf
  const up=()=>{if(!drag)return;drag=false;fc.classList.remove("gL","gR");if(Math.abs(dx)>90)fAnswer(dx>0);else{fc.style.transform="";if(Math.abs(dx)<6)fFlip()}};
  fc.onpointerup=up;fc.onpointercancel=()=>{drag=false;fc.style.transform="";fc.classList.remove("gL","gR")};
  fc.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fFlip()}};
- fc.onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=F.deck[F.i];if(!x)return;if(b.dataset.a==="say")say(x.es);if(b.dataset.a==="star"){toggleStar(x.id);fDraw();terms()}if(b.dataset.a==="again"){F.deck=shuffle(F.deck.filter(y=>!F.res[y.id]));F.i=0;F.res={};fDraw()}if(b.dataset.a==="restart"){F.i=0;F.res={};fDraw()}};
+ fc.onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.dataset.a==="again"){const left=F.deck.filter(y=>F.res[y.id]===false);F.deck=shuffle(left.length?left:F.deck);F.i=0;F.res={};F.fl=false;fDraw();return}if(b.dataset.a==="restart"){F.deck=U.shuf?shuffle(F.full):F.full.slice();F.i=0;F.res={};F.fl=false;fDraw();return}const x=F.deck[F.i];if(!x)return;if(b.dataset.a==="say")say(x.es);if(b.dataset.a==="star"){toggleStar(x.id);fDraw();terms()}};
  fDraw()}
 function cardAnim(kf,ms){const fc=$("#fc");if(RM||!fc?.animate)return Promise.resolve();return fc.animate(kf,{duration:ms,easing:"ease-out"}).finished.catch(()=>{})}
 function fDraw(){const fc=$("#fc");if(!fc)return;const n=F.deck.length,x=F.deck[F.i];fc.style.setProperty("--fs",U.fsize);fc.style.transform="";
@@ -882,7 +889,7 @@ document.addEventListener("keydown",e=>{if($(".modal")){if(e.key==="Escape")clos
  else if(/^[1-4]$/.test(k)){const b=$$("#mode .opt")[+k-1];b&&b.click()}
  else if(k==="Enter"){const b=$("#lNx")||$("#tNx");b&&(e.preventDefault(),b.click())}});
 
-renderTop();checkBadges();route();
+try{renderTop();checkBadges();route();window.__hfOk=true}catch(e){window.__hfErr(e&&e.message||e)}
 }
 </script>
 </body>
