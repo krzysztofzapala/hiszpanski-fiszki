@@ -7,7 +7,15 @@
 <meta name="claude:search" content="Aplikacja do nauki hiszpańskiego w stylu Quizlet: zestawy słówek z kolejnych lekcji, tryby Fiszki, Ucz się, Test, Dopasuj i Wymowa z czytaniem na głos, ściąga z gramatyki i trener odmiany. Proste konta z samą nazwą użytkownika i panel z wykresami postępu, serią dni, kalendarzem nauki i odznakami. Jasny i ciemny motyw, działa na telefonie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<script>try{var t=JSON.parse(localStorage.getItem("es_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>
+(function(){var HOME="https://krzysztofzapala.github.io/hiszpanski-fiszki/";
+try{if(location.hostname==="htmlpreview.github.io"){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(hf_|es_)/.test(k))d[k]=localStorage.getItem(k)}location.replace(HOME+"#import="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))));return}}catch(e){location.replace(HOME);return}
+try{if(location.hash.indexOf("#import=")===0){var o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(8)))));
+ var empty=function(k){var c=localStorage.getItem(k);if(!c||c==="null")return true;if(k.indexOf("hf_u_")===0){try{var u=JSON.parse(c);return !u||!u.cards||!Object.keys(u.cards).length}catch(e){return true}}return false};
+ for(var k2 in o){if(/^(hf_|es_)/.test(k2)&&empty(k2))localStorage.setItem(k2,o[k2])}}}catch(e){}
+if(location.hash.indexOf("#import=")===0)history.replaceState(null,"",location.pathname+location.search+"#zestawy");
+try{var t=JSON.parse(localStorage.getItem("es_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
 <style>
 :root{color-scheme:light;--bg:#f6f7fb;--panel:#fff;--panel2:#edeff4;--ink:#2e3856;--mute:#586380;--line:#d9dde8;--pri:#4255ff;--prih:#3447e6;--pril:#edefff;--pritx:#4255ff;--yel:#ffcd1f;--ok:#18ae79;--okl:#e2f7ef;--bad:#e0533d;--badl:#fdeae6;--red:#c60b1e;--sh:0 2px 10px rgba(46,56,86,.08);--hm0:#e4e7f0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a092d;--panel:#2e3856;--panel2:#1f2847;--ink:#f6f7fb;--mute:#a8b3cf;--line:#45527a;--pri:#4255ff;--prih:#5a6bff;--pril:#283373;--pritx:#a9b3ff;--ok:#3fd69d;--okl:#173f3a;--bad:#ff8a75;--badl:#4a2833;--sh:0 2px 12px rgba(0,0,0,.35);--hm0:#1f2847}}
@@ -483,6 +491,7 @@ const V={
 "comer – jeść":["como","comes","come","comemos","coméis","comen"]};
 const VL={"1":[],"2":[["ser – być",[0,2]],["tener – mieć",[0,2]],["vivir – mieszkać",[0,2]]]};
 VL["3"]=VL.all=Object.keys(V).map(v=>[v,[0,1,2,3,4,5]]);
+const VER="15.12 · 17:30";
 const ACC=["test","db","kz"],AVC={test:"#7b61ff",db:"#18ae79",kz:"#ff6b4a"};
 const ST=["Nowe","Uczę się","Opanowane"];
 const ALL=[];Object.entries(D).forEach(([c,a])=>a.forEach(x=>ALL.push({id:c+"|"+x[0],c,es:x[0],pl:x[1],l:String(x[2]),n:x[3]||""})));
@@ -628,7 +637,7 @@ function home(){const d=U.days[today()]||{a:0},str=streak(),ls=U.last&&SETS.find
  app.innerHTML=`<div class="page"><section class="hero"><div><p class="hi">${me?"Cześć, "+esc(me)+"!":"¡Hola!"}</p><h1>Ucz się hiszpańskiego krok po kroku</h1>
  <p>${me?`Dziś masz ${d.a} z ${U.goal} odpowiedzi. Seria: ${str} ${dni(str)} z rzędu.`:"Zaloguj się, żeby zapisywać postęp na swoim koncie i oglądać statystyki."}</p>
  <div class="hb">${ls?`<a class="btn yel" href="#${ls.h}">Kontynuuj: ${ls.t}</a>`:`<a class="btn yel" href="#lekcja-1">Zacznij od lekcji 1</a>`}${me?`<a class="btn ghost" href="#panel">Mój panel</a>`:`<button class="btn ghost" id="hLogin">Zaloguj się</button>`}</div></div>${ring(d.a,U.goal,"cel dnia",150)}</section>
- <h2 class="h2">Zestawy</h2>${featCard()}<div class="sets">${SETS.filter(s=>s.k!=="all").map(setCard).join("")}</div></div>`;
+ <h2 class="h2">Zestawy</h2>${featCard()}<div class="sets">${SETS.filter(s=>s.k!=="all").map(setCard).join("")}</div><p class="mute small" style="text-align:center;margin:28px 0 0">Wersja ${VER}</p></div>`;
  $("#hLogin")&&($("#hLogin").onclick=login);
  $("#feat").onclick=e=>{const b=e.target.closest("button.mode");if(b){cur.mode=b.dataset.m;store.set("hf_mode",cur.mode)}if(b||!e.target.closest("a"))location.hash="#wszystko"}}
 
